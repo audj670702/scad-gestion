@@ -1,0 +1,1526 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SCaD · Programación</title>
+
+<style>
+:root{
+  --bg:#f2f6ff;
+  --surface:#fff;
+  --text:#132b4d;
+  --muted:#657a9b;
+  --line:#d5e0f1;
+  --soft:#f7faff;
+  --primary:#123f6d;
+  --primary2:#1769aa;
+  --blue:#1674d1;
+  --blue-soft:#dbeafe;
+  --green:#15803d;
+  --green-soft:#ecfdf5;
+  --amber:#b45309;
+  --amber-soft:#fff7ed;
+  --red:#e52d3d;
+  --red-soft:#fef2f2;
+  --shadow:0 5px 18px rgba(18,63,109,.08);
+}
+*{box-sizing:border-box}
+html,body{
+  margin:0;width:100%;min-height:100%;
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--text);background:var(--bg);
+}
+body{padding:0}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.shell{width:min(100%,1100px);margin:0 auto;padding:10px}
+
+.top{
+  display:flex;align-items:center;gap:14px;margin-bottom:8px;padding:8px 10px;
+  border:1px solid var(--line);border-radius:10px;background:#fff;box-shadow:var(--shadow)
+}
+.module-icon{
+  width:38px;height:38px;border-radius:10px;display:grid;place-items:center;flex:0 0 38px;
+  background:var(--blue-soft);font-size:22px
+}
+.head-copy{min-width:0;flex:1}
+h1{margin:0;color:var(--primary);font-size:17px;line-height:1.1}
+.head-copy p{margin:2px 0 0;color:var(--muted);font-size:11px}
+.version{font-size:9px;color:#8fa0b8;white-space:nowrap;margin-left:auto}
+#goHome{margin-left:auto}#goHome+.version{margin-left:0}
+
+
+.btn{
+  min-height:34px;border:0;border-radius:8px;padding:8px 11px;font-size:11px;font-weight:800
+}
+.btn-primary{color:#fff;background:linear-gradient(90deg,var(--primary),var(--primary2))}
+.btn-soft{color:var(--primary);background:#eef6fd}
+.btn-danger{color:var(--red);background:var(--red-soft)}
+.btn:disabled{cursor:not-allowed;opacity:.52}
+
+.view{display:none}.view.active{display:block}
+
+.toolbar{
+  display:flex;align-items:center;gap:6px;margin-bottom:8px;
+  padding:6px 8px;border:1px solid var(--line);border-radius:11px;background:#fff;
+  box-shadow:var(--shadow);white-space:nowrap;overflow-x:auto
+}
+.toolbar-tabs,.toolbar-left,.toolbar-right{display:flex;align-items:center;gap:5px;flex:0 0 auto}
+.toolbar-left{min-width:0}
+.toolbar-right{margin-left:auto}
+.tab{
+  flex:0 0 auto;border:0;border-radius:7px;padding:7px 9px;background:transparent;
+  color:var(--muted);font-size:9.5px;font-weight:850
+}
+.tab.active{color:#fff;background:linear-gradient(90deg,var(--primary),var(--primary2))}
+.period{min-width:112px;text-align:center;font-size:10.5px;font-weight:850;color:var(--primary)}
+.icon-btn{
+  width:30px;height:30px;border:0;border-radius:7px;display:grid;place-items:center;
+  color:var(--primary);background:#eef6fd;font-weight:900
+}
+.toolbar .btn{min-height:30px;padding:6px 9px;font-size:9.5px}
+.search,.input,.select,.textarea{
+  width:100%;border:1px solid var(--line);border-radius:8px;padding:8px 10px;
+  font-size:11px;color:var(--text);background:#fff
+}
+.search,.input,.select{min-height:38px}
+.textarea{min-height:82px;resize:vertical}
+.search:focus,.input:focus,.select:focus,.textarea:focus{
+  outline:0;border-color:var(--blue);box-shadow:0 0 0 2px rgba(22,116,209,.08)
+}
+
+.filters{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:8px
+}
+.search-view-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px;min-width:0}
+.view-toggles{display:flex;align-items:center;gap:4px}
+.view-toggle{
+  width:38px;height:38px;border:1px solid var(--line);border-radius:8px;
+  display:grid;place-items:center;background:#fff;color:#94a3b8;font-size:19px;font-weight:900;
+  line-height:1
+}
+.view-toggle.active{
+  color:#fff;border-color:var(--primary);background:linear-gradient(90deg,var(--primary),var(--primary2));
+  box-shadow:0 0 0 2px rgba(22,116,209,.08)
+}
+.program-layout.calendar-only{grid-template-columns:1fr}
+.program-layout.agenda-only{grid-template-columns:1fr}
+.program-layout.calendar-only #agendaPanel{display:none}
+.program-layout.agenda-only #calendarPanel{display:none}
+.panel{
+  min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:12px;
+  background:#fff;box-shadow:var(--shadow)
+}
+.panel-head{padding:11px;border-bottom:1px solid var(--line)}
+.panel-head-row{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.panel-title{font-size:13px;font-weight:850;color:var(--primary)}
+.panel-sub{margin-top:2px;font-size:9.5px;color:var(--muted)}
+.panel-body{padding:11px}
+
+.program-layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:8px}
+.calendar{overflow:auto}
+.calendar-grid{
+  min-width:650px;display:grid;grid-template-columns:repeat(7,minmax(90px,1fr));
+  border-top:1px solid var(--line);border-left:1px solid var(--line)
+}
+.day-head{
+  padding:7px;text-align:center;border-right:1px solid var(--line);border-bottom:1px solid var(--line);
+  font-size:9px;font-weight:850;color:var(--muted);background:#f8fbff
+}
+.day{
+  min-height:112px;padding:5px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);
+  background:#fff
+}
+.day.out{background:#fafbfd}.day.today{background:#f3f8ff}
+.day-number{font-size:9px;font-weight:850;color:var(--muted);margin-bottom:4px}
+.event{
+  width:100%;border:0;border-left:4px solid var(--blue);border-radius:6px;padding:5px 6px;margin:3px 0;
+  text-align:left;background:#eef6fd;color:var(--primary)
+}
+.event-time{font-size:8px;font-weight:850}
+.event-title{font-size:9px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.agenda{max-height:640px;overflow:auto}
+.agenda-item{padding:10px 11px;border-bottom:1px solid #edf1f5}
+.agenda-item:last-child{border-bottom:0}
+.agenda-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.agenda-title{font-size:11.5px;font-weight:850;color:var(--primary)}
+.agenda-meta{margin-top:3px;font-size:9px;color:var(--muted)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--blue);flex:0 0 9px;margin-top:3px}
+
+.config-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.config-card{
+  min-width:0;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:var(--shadow);overflow:hidden
+}
+.config-head{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:11px;border-bottom:1px solid var(--line)
+}
+.config-title{font-size:12.5px;font-weight:850;color:var(--primary)}
+.config-sub{margin-top:2px;font-size:9px;color:var(--muted)}
+.config-list{max-height:330px;overflow:auto}
+.config-item{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;
+  padding:9px 11px;border-bottom:1px solid #edf1f5
+}
+.config-item:last-child{border-bottom:0}
+.item-name{font-size:11px;font-weight:800}
+.item-meta{margin-top:3px;font-size:8.8px;color:var(--muted)}
+.item-actions{display:flex;gap:4px}
+.mini{
+  border:0;border-radius:7px;padding:6px 7px;font-size:9px;font-weight:800;
+  color:var(--primary);background:#eef6fd
+}
+.mini.danger{color:var(--red);background:var(--red-soft)}
+.swatch{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:-1px;margin-right:5px;background:#94a3b8}
+.badge{
+  display:inline-block;border-radius:7px;padding:3px 6px;font-size:8px;font-weight:850;
+  color:var(--green);background:var(--green-soft)
+}
+.badge.off{color:#64748b;background:#f1f5f9}
+.empty{padding:28px 14px;text-align:center;color:var(--muted);font-size:11px}
+.msg{min-height:17px;margin:7px 2px 0;font-size:10px;color:var(--muted)}
+.msg.ok{color:var(--green)}.msg.error{color:var(--red)}
+
+.modal-backdrop{
+  position:fixed;inset:0;z-index:1000;display:none;align-items:flex-start;justify-content:center;
+  padding:24px 10px;overflow:auto;background:rgba(15,23,42,.46)
+}
+.modal-backdrop.open{display:flex}
+.modal{width:min(100%,560px);overflow:hidden;border-radius:12px;background:#fff;box-shadow:0 18px 50px rgba(18,63,109,.22)}
+.modal.wide{width:min(100%,700px)}
+.modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:14px;border-bottom:1px solid var(--line)}
+.modal-title{font-size:15px;font-weight:850}
+.modal-sub{margin-top:3px;font-size:9.5px;color:var(--muted)}
+.close{width:30px;height:30px;border:0;border-radius:8px;font-size:18px;line-height:1;color:var(--muted);background:#eef2f7}
+.modal-body{padding:14px}
+.modal-foot{display:flex;justify-content:flex-end;gap:7px;padding:11px 14px;border-top:1px solid var(--line);background:#fbfcfe}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.field.full{grid-column:1/-1}
+.label{display:block;margin-bottom:5px;font-size:10px;font-weight:800}
+.help{margin-top:4px;font-size:8.5px;color:var(--muted)}
+.check-row{display:flex;align-items:center;gap:7px;min-height:38px}
+.check-row input{width:16px;height:16px}
+.choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;max-height:220px;overflow:auto}
+.choice{
+  display:flex;align-items:flex-start;gap:7px;padding:7px;border:1px solid var(--line);
+  border-radius:8px;background:#fff;font-size:9.5px
+}
+.choice input{margin-top:1px}
+.validation{margin-top:10px;padding:10px;border:1px solid var(--line);border-radius:9px;background:var(--soft)}
+.validation.error{border-color:#fecaca;background:var(--red-soft)}
+.validation-title{font-size:11px;font-weight:850}
+.validation-sub{margin-top:3px;font-size:9px;color:var(--muted)}
+.event-modal .modal-head{background:linear-gradient(110deg,#f1f7ff,#fff)}
+.event-modal .modal-body{max-height:min(72vh,720px);overflow:auto}
+.event-modal .form-grid{gap:12px 14px}
+.event-modal .label{color:var(--primary)}
+.event-modal .field{min-width:0}
+.temporal-label{display:flex;align-items:center;gap:6px}
+.temporal-info{width:22px;height:22px;padding:0;border:1px solid #a9c8eb;border-radius:50%;background:#eef6fd;color:var(--primary2);font-size:14px;font-weight:800;line-height:1}
+.visibility-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.temporal-guide{width:min(100%,520px)}
+.temporal-guide .modal-body{display:grid;gap:8px}
+.guide-item{border:1px solid var(--line);border-radius:9px;padding:10px 12px;background:var(--soft)}
+.guide-item strong{display:block;margin-bottom:3px;color:var(--primary);font-size:11px}
+.guide-item p{margin:0 0 4px;font-size:10px}
+.guide-calendar{font-size:10px;color:var(--primary2)}
+
+@media(max-width:820px){
+  .program-layout,.config-grid{grid-template-columns:1fr}
+  .agenda{max-height:360px}
+}
+@media(max-width:600px){
+  .shell{padding:5px}
+  .context{grid-template-columns:1fr}
+  .context-actions{justify-content:space-between}
+  .filters{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+  .search-view-row{grid-column:1/-1}
+  .toolbar{flex-direction:row;align-items:center;overflow-x:auto}
+  .calendar{overflow:hidden}
+  .calendar-grid{min-width:0;width:100%;grid-template-columns:repeat(7,minmax(0,1fr))}
+  .day-head{padding:5px 1px;font-size:7px}
+  .day{min-width:0;min-height:74px;padding:2px}
+  .day-number{font-size:8px;margin-bottom:2px}
+  .event{border-left-width:2px;border-radius:3px;padding:2px 1px;margin:2px 0;overflow:hidden}
+  .event-time{font-size:6.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .event-title{font-size:7px}
+  .day .item-meta{font-size:6.5px;white-space:nowrap;overflow:hidden}
+  .toolbar-left,.toolbar-right{justify-content:flex-start}
+  .toolbar-right{margin-left:0}
+  .period{flex:0 0 auto;min-width:104px}
+  .form-grid{grid-template-columns:1fr}
+  .field.full{grid-column:auto}
+  .choice-grid{grid-template-columns:1fr}
+  .event-modal .form-grid{grid-template-columns:1fr}
+  .visibility-pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .visibility-pair .input{padding:7px 5px;font-size:10px}
+}
+@media(max-width:430px){
+  .top{padding:7px;gap:9px}
+  .module-icon{width:34px;height:34px;flex-basis:34px;font-size:20px}
+  h1{font-size:16px}
+}
+
+/* Diseño compartido con GES_Panel */
+:root{--bg:#f6f8fb;--surface:#fff;--text:#15253d;--muted:#748096;--line:rgba(21,37,61,.10);--soft:#f7f9fc;--primary:#15253d;--primary2:#2478d2;--blue:#2478d2;--blue-soft:rgba(36,120,210,.06);--green:#1f9d6a;--green-soft:rgba(31,157,106,.10);--amber:#c98a12;--red:#c2413a;--red-soft:rgba(194,65,58,.08);--shadow:0 1px 2px rgba(21,37,61,.06),0 8px 24px rgba(21,37,61,.06)}
+html,body{font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--text)}
+.shell{width:100%;max-width:none;padding:20px}
+.top{padding:16px 18px;border-radius:14px;margin-bottom:16px;gap:12px}
+.module-icon{width:36px;height:36px;flex-basis:36px;border-radius:10px;color:var(--blue);background:var(--blue-soft)}
+h1{font-size:16px;font-weight:700;line-height:1.4;color:var(--text)}
+.head-copy p{font-size:13px}.version{font-size:10px;color:var(--muted)}
+.btn{border:1px solid var(--line);border-radius:10px;min-height:36px;padding:8px 12px;background:#fff;color:var(--text);font-size:14px;font-weight:600}
+.btn-primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn-soft{background:#fff;color:var(--text)}
+.btn-danger{background:#fff;color:var(--red);border-color:rgba(194,65,58,.25)}
+.btn:hover:not(:disabled),.mini:hover,.icon-btn:hover{border-color:#b9c7d8;background:#f7f9fc}
+.btn-primary:hover:not(:disabled){background:#206cbd;border-color:#206cbd;color:#fff}
+.toolbar{gap:10px;padding:12px;border-radius:14px;margin-bottom:14px;flex-wrap:wrap;overflow:visible;white-space:normal}
+.toolbar-tabs{gap:6px;flex-wrap:wrap}.toolbar-left,.toolbar-right{gap:6px}
+.tab{padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:13px;font-weight:600;color:var(--muted)}
+.tab.active{color:var(--blue);border-color:var(--blue);background:var(--blue-soft)}
+.toolbar .btn{min-height:34px;padding:6px 10px;font-size:13px}
+.period{min-width:150px;font-size:13px;font-weight:600;color:var(--text)}
+.icon-btn{width:34px;height:34px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--text);font-size:18px;font-weight:600}
+.search,.input,.select,.textarea{border-radius:10px;font-size:13px;padding:9px 12px;background:#fff}
+.search,.input,.select{min-height:40px}
+.search:focus,.input:focus,.select:focus,.textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(36,120,210,.14)}
+.filters{gap:10px;margin-bottom:16px}.search-view-row{gap:8px}.view-toggles{gap:6px}
+.view-toggle{height:40px;width:40px;border-radius:10px;font-weight:600}
+.view-toggle.active{color:var(--blue);border-color:var(--blue);background:var(--blue-soft);box-shadow:none}
+.program-layout,.config-grid{gap:16px}.program-layout{grid-template-columns:minmax(0,1fr) 320px}
+.panel,.config-card{border-radius:14px;box-shadow:var(--shadow)}
+.panel-head,.config-head{padding:16px 18px}.panel-body{padding:14px}
+.panel-title,.config-title{font-size:16px;font-weight:700;color:var(--text)}
+.panel-sub,.config-sub{margin-top:4px;font-size:13px;line-height:1.45}
+.day-head{font-size:11px;font-weight:600;background:#f7f9fc;padding:9px 6px}
+.day{min-height:112px;padding:7px}.day-number{font-size:12px;font-weight:600}
+.day.today{background:var(--blue-soft)}
+.event{background:var(--blue-soft);color:var(--text);border-radius:8px;padding:6px 7px}
+.event-time{font-size:10px;font-weight:600}.event-title{font-size:12px;font-weight:600}
+.agenda-item,.config-item{padding:14px 18px;border-bottom-color:var(--line)}
+.agenda-title,.item-name{font-size:14px;font-weight:600;color:var(--text)}
+.agenda-meta,.item-meta{font-size:12px;line-height:1.45}.item-actions{gap:6px}
+.mini{border:1px solid var(--line);border-radius:10px;background:#fff;padding:5px 9px;font-size:12px;font-weight:600;color:var(--text)}
+.mini.danger{background:#fff;color:var(--red)}
+.badge{font-size:11px;font-weight:600;border-radius:999px;padding:3px 8px}
+.empty{font-size:13px;padding:28px 18px}.msg{font-size:12px;min-height:18px;margin-top:12px}
+.modal{border-radius:16px;box-shadow:0 18px 50px rgba(21,37,61,.20)}
+.modal-head{padding:18px}.modal-title{font-size:16px;font-weight:700;color:var(--text)}
+.modal-sub{font-size:13px}.modal-body{padding:18px}.modal-foot{padding:14px 18px;gap:8px;background:#fbfcfe}
+.close{border:1px solid var(--line);border-radius:50%;background:#fff}
+.label{font-size:13px;font-weight:600;color:var(--text)}
+.help{font-size:12px}.choice{font-size:13px;border-radius:10px;padding:8px}
+.validation-title{font-size:14px;font-weight:600}.validation-sub{font-size:12px}
+.event-modal .modal-head{background:#fff}.event-modal .label{color:var(--text)}
+.temporal-info{border-color:var(--line);background:#fff;color:var(--blue);font-weight:600}
+.guide-item{border-radius:10px}.guide-item strong{font-size:14px;font-weight:600}.guide-item p,.guide-calendar{font-size:13px}
+button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+@media(max-width:1000px){.program-layout{grid-template-columns:1fr}.agenda{max-height:400px}}
+@media(max-width:600px){.shell{padding:12px}.top{padding:14px;gap:10px}.toolbar{gap:10px;padding:10px}.toolbar-right{margin-left:0;flex-wrap:wrap}.toolbar-tabs{width:100%}.period{min-width:130px}.filters{grid-template-columns:1fr}.panel-head,.config-head{padding:14px}.config-grid{grid-template-columns:1fr}.modal-body,.modal-head{padding:16px}}
+
+/* Encabezado común de SCaD Gestión */
+.shell{padding:0}
+.shell>header{display:flex;align-items:center;gap:16px;padding:10px 20px;background:linear-gradient(90deg,#18a7bf,#2478d2);color:#fff}
+.shell>header .logo{height:64px;width:auto;background:#fff;border-radius:10px;padding:6px 10px;box-sizing:content-box}
+.shell>header .brand{display:flex;flex-direction:column}.shell>header .brand b{font-size:16px;letter-spacing:.2px}
+.shell>header .brand .ver{position:static;margin-top:3px;font-size:11px;line-height:1.3;opacity:.85;color:#fff}
+.hdr-acc{margin-left:auto;display:flex;align-items:center;gap:10px}
+.shell>header .btn{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.55);color:#fff}
+.shell>header .btn:hover{background:rgba(255,255,255,.28)}
+.btn-home{width:36px;height:36px;padding:0;display:inline-grid;place-items:center;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.18);color:#fff;cursor:pointer}
+#gestionTabs{display:flex;gap:4px;padding:8px 16px;background:var(--blue);overflow-x:auto}
+#gestionTabs button{border:0;background:none;padding:8px 12px;border-radius:10px;color:#fff;opacity:.82;font-size:14px;font-weight:600;white-space:nowrap;cursor:pointer}
+#gestionTabs button.on{background:#fff;color:var(--blue);opacity:1}
+#gestionTabs #goHome{margin-left:0}
+.shell>.view{width:100%;min-width:0;box-sizing:border-box;padding:clamp(10px,1.25vw,20px)}
+@media(max-width:600px){.shell>header{gap:10px;padding:10px 12px}.shell>header .logo{height:48px;padding:4px 6px}.shell>header .brand b{font-size:14px}.hdr-acc{gap:6px}.shell>header .btn{font-size:12px;padding:7px 8px}.shell>.view{padding:12px}#gestionTabs{padding:8px}#gestionTabs button{font-size:13px;padding:8px 10px}}
+
+.prg-alcance{border:1px solid var(--line,#d5e0f1);border-radius:10px;padding:12px;margin:12px 0;min-width:0}.prg-alcance legend{font-weight:600}.prg-alcance p{font-size:12px;color:var(--muted,#748096)}.prg-seleccion{margin:8px 0;border:1px solid var(--line,#d5e0f1);border-radius:8px;padding:8px}.prg-seleccion summary{cursor:pointer}.prg-seleccion input[type=search]{width:100%;padding:8px;margin:8px 0;border:1px solid #d5e0f1;border-radius:8px}.prg-opciones{max-height:180px;overflow:auto}.prg-opciones label,.prg-alcance>.check{display:flex;gap:8px;padding:7px;align-items:start}.prg-opciones label[hidden]{display:none}.prg-opciones input[type=checkbox]{flex:0 0 auto;margin-top:4px}.prg-filtros-extra{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.prg-filtros-extra label{flex:1;min-width:150px}.prg-filtros-extra select{width:100%;padding:8px;border-radius:8px;border:1px solid #d5e0f1;background:var(--surface,#fff);color:inherit}
+
+.am-minuta{margin:20px 0 12px}.am-minuta h4{margin:0 0 8px;font-size:14px}.am-barra{display:flex;flex-wrap:wrap;gap:4px;padding:6px;border:1px solid var(--line,#dce3ed);border-radius:10px 10px 0 0;background:var(--bg,#f4f7fb)}.am-barra button{background:transparent;color:var(--text,#15253d);border:0;border-radius:6px;padding:7px 9px;font:inherit;font-size:12px;cursor:pointer}.am-barra button:hover,.am-barra button:focus-visible{background:#e8f0fc;color:#2478d2}.am-editor{min-height:120px;max-height:360px;overflow:auto;border:1px solid var(--line,#dce3ed);border-radius:0 0 10px 10px;padding:12px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--surface,#fff);color:var(--text,#15253d)}.am-editor[aria-readonly]{border-radius:10px;min-height:64px}.am-editor:focus{outline:2px solid #2478d2;outline-offset:1px}.am-editor p{margin:0 0 8px}.am-editor ul,.am-editor ol{padding-left:24px;margin:6px 0}.am-editor a{color:#2478d2}.am-cierre{padding:12px;border-radius:10px;background:#fff5dd;color:#795711;font-size:13px;line-height:1.5}.am-minuta .xs{font-size:12px;color:#748096}
+</style>
+</head>
+
+<body>
+<div class="shell">
+  <header>
+    <img class="logo" src="https://static.wixstatic.com/media/0492f8_16b282a5b7cd4888a2bf4c36fb0d0ead~mv2.png" alt="SCaD">
+    <div class="brand"><b>SCaD Gestión</b><span class="ver" title="Versión de Programación">v0.4.3</span></div>
+    
+    
+    <div class="hdr-acc">
+      <button type="button" class="btn-home" data-home title="Inicio app" aria-label="Inicio app"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-6h4v6"/></svg></button>
+      <button class="btn sm" data-logout>Cerrar sesión</button>
+    </div>
+  </header>
+  <nav id="gestionTabs" aria-label="Menú principal"><button id="goHome" data-gestion-bloque="inicio" type="button">Inicio</button><button class="on" data-gestion-bloque="programacion" type="button" aria-current="page">Programación</button></nav>
+
+  <section id="view-programacion" class="view active">
+    <div class="toolbar">
+      <div class="toolbar-tabs" aria-label="Programación">
+        <button class="tab active" data-view="programacion" type="button">Programación</button>
+        <button class="tab" data-view="configuracion" type="button">Configuración</button>
+      </div>
+      <div class="toolbar-left">
+        <button id="prevMonth" class="icon-btn" type="button" title="Mes anterior">‹</button>
+        <div id="periodLabel" class="period">—</div>
+        <button id="nextMonth" class="icon-btn" type="button" title="Mes siguiente">›</button>
+        <button id="today" class="btn btn-soft" type="button">Hoy</button>
+      </div>
+      <div class="toolbar-right">
+        <button id="refresh" class="btn btn-soft" type="button">↻ Actualizar</button>
+        <button id="newEvent" class="btn btn-primary" type="button" disabled>+ Programar</button>
+      </div>
+    </div>
+
+    <div class="prg-filtros-extra" id="gestionFiltros" hidden>
+      <label>Proyecto<select id="gFiltroProyecto"><option value="">Todos</option></select></label>
+      <label>Participante<select id="gFiltroParticipante"><option value="">Todos</option></select></label>
+      <label>Visibilidad<select id="gFiltroVisibilidad"><option value="">Todas</option><option value="TODOS">Toda la organización</option><option value="PROYECTO">Por proyecto</option><option value="DIRECCION">Dirección</option><option value="OPERACION">Operación</option><option value="INSTANCIA">Instancia</option><option value="ESPECIFICA">Selección específica</option></select></label>
+    </div>
+    <div class="filters">
+      <select id="filterType" class="select"><option value="">Todos los tipos</option></select>
+      <select id="filterLayer" class="select"><option value="">Todas las capas</option></select>
+      <div class="search-view-row">
+        <input id="agendaSearch" class="search" type="search" placeholder="Buscar en programación…">
+        <div class="view-toggles" aria-label="Elementos visibles">
+          <button id="toggleCalendar" class="view-toggle active" type="button" title="Mostrar u ocultar calendario" aria-pressed="true">▦</button>
+          <button id="toggleAgenda" class="view-toggle active" type="button" title="Mostrar u ocultar lista" aria-pressed="true">☷</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="program-layout">
+      <section id="calendarPanel" class="panel">
+        <div class="panel-head">
+          <div class="panel-title">Calendario</div>
+          <div class="panel-sub">Vista mensual de los objetos programados.</div>
+        </div>
+        <div class="calendar">
+          <div id="calendarGrid" class="calendar-grid"></div>
+        </div>
+      </section>
+
+      <section id="agendaPanel" class="panel">
+        <div class="panel-head">
+          <div class="panel-title">Agenda</div>
+          <div id="agendaSub" class="panel-sub">Eventos del periodo visible.</div>
+        </div>
+        <div id="agendaList" class="agenda"><div class="empty">Cargando programación…</div></div>
+      </section>
+    </div>
+  </section>
+
+  <section id="view-configuracion" class="view">
+    <div class="toolbar">
+      <div class="toolbar-tabs" aria-label="Programación">
+        <button class="tab" data-view="programacion" type="button">Programación</button>
+        <button class="tab active" data-view="configuracion" type="button">Configuración</button>
+      </div>
+      <div class="toolbar-left">
+        <button class="icon-btn config-prev" type="button" title="Mes anterior">‹</button>
+        <div class="period config-period">—</div>
+        <button class="icon-btn config-next" type="button" title="Mes siguiente">›</button>
+        <button class="btn btn-soft config-today" type="button">Hoy</button>
+      </div>
+      <div class="toolbar-right">
+        <button class="btn btn-soft config-refresh" type="button">↻ Actualizar</button>
+        <button class="btn btn-primary config-new-event" type="button">+ Programar</button>
+      </div>
+    </div>
+<div class="config-card" style="margin-bottom:12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap"><strong>Google Drive</strong><span id="prgDriveLabel" style="flex:1">Consultando carpeta de Programación…</span><button type="button" class="btn btn-soft" id="prgDriveChoose" style="display:none;margin-left:auto;align-items:center;gap:7px"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#0F9D58" d="M8 2h7L7 16H0z"/><path fill="#F4B400" d="M15 2l9 15h-7L8 2z"/><path fill="#4285F4" d="M0 16h17l7 1-4 6H4z"/></svg> Elegir carpeta de Drive</button><span id="prgDriveStatus" role="status" style="width:100%;font-size:12px"></span></div>
+    <div class="config-grid">
+      <section class="config-card">
+        <div class="config-head">
+          <div>
+            <div class="config-title">Tipos de evento</div>
+            <div class="config-sub">Clasificación, etiqueta, color y capa.</div>
+          </div>
+          <button id="newType" class="btn btn-soft" type="button">+ Tipo</button>
+        </div>
+        <div id="typeList" class="config-list"><div class="empty">Cargando tipos…</div></div>
+      </section>
+
+      <section class="config-card">
+        <div class="config-head">
+          <div>
+            <div class="config-title">Capas</div>
+            <div class="config-sub">Dominios configurables para organizar la programación.</div>
+          </div>
+          <button id="newLayer" class="btn btn-soft" type="button">+ Capa</button>
+        </div>
+        <div id="layerList" class="config-list"><div class="empty">Cargando capas…</div></div>
+      </section>
+
+      <section class="config-card">
+        <div class="config-head">
+          <div>
+            <div class="config-title">Autorizaciones por rol</div>
+            <div class="config-sub">Define qué Tipos puede programar cada rol.</div>
+          </div>
+          <button id="newAuthorization" class="btn btn-soft" type="button">+ Autorizar</button>
+        </div>
+        <div id="authorizationList" class="config-list"><div class="empty">Cargando autorizaciones…</div></div>
+      </section>
+
+      <section class="config-card">
+        <div class="config-head">
+          <div>
+            <div class="config-title">Listas de USR</div>
+            <div class="config-sub">Agrupaciones nominativas para segmentación; no generan interacción.</div>
+          </div>
+          <button id="newList" class="btn btn-soft" type="button">+ Lista</button>
+        </div>
+        <div id="sysListList" class="config-list"><div class="empty">Cargando listas…</div></div>
+      </section>
+    </div>
+  </section>
+
+  <p id="msg" class="msg"></p>
+</div>
+
+<!-- EVENTO -->
+<div id="eventModal" class="modal-backdrop" role="dialog" aria-modal="true">
+  <div class="modal wide event-modal">
+    <div class="modal-head">
+      <div>
+        <div id="eventModalTitle" class="modal-title">Programar evento</div>
+      </div>
+      <button class="close" data-close="eventModal" type="button">×</button>
+    </div>
+    <div class="modal-body">
+      <input id="eventId" type="hidden">
+      <div class="form-grid">
+        <div class="field full">
+          <label class="label" for="eventTitle">Título</label>
+          <input id="eventTitle" class="input" maxlength="180">
+        </div>
+        <div class="field">
+          <label class="label" for="eventType">Tipo de evento</label>
+          <select id="eventType" class="select"></select>
+        </div>
+        <div class="field">
+          <label class="label" for="eventResponsible">Responsable</label>
+          <select id="eventResponsible" class="select"><option value="">Sin responsable</option></select>
+        </div>
+        <div class="field">
+          <div class="temporal-label"><label class="label" for="eventTemporal">Temporalidad</label><button id="temporalInfo" class="temporal-info" type="button" aria-label="Ayuda sobre temporalidad" aria-haspopup="dialog">ⓘ</button></div>
+          <select id="eventTemporal" class="select">
+            <option value="PUNTO">Punto</option>
+            <option value="INTERVALO">Intervalo</option>
+            <option value="PERIODO">Periodo</option>
+            <option value="RECURRENCIA">Recurrencia</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="label" for="eventStart">Inicio / fecha</label>
+          <input id="eventStart" class="input" type="datetime-local">
+        </div>
+        <div class="field" id="eventEndField">
+          <label class="label" for="eventEnd">Término</label>
+          <input id="eventEnd" class="input" type="datetime-local">
+        </div>
+        <div class="field" id="eventRuleField" style="display:none;grid-column:1/-1">
+          <div class="form-grid">
+            <div class="field"><label class="label" for="recFrequency">Repetición</label><select id="recFrequency" class="select"><option value="DIARIA">Diaria</option><option value="SEMANAL">Semanal</option><option value="MENSUAL">Mensual</option></select></div>
+            <div class="field"><label class="label" for="recInterval">Cada</label><div style="display:flex;align-items:center;gap:8px"><input id="recInterval" class="input" type="number" min="1" max="365" step="1" value="1" style="max-width:90px"><span id="recUnit">semana(s)</span></div></div>
+            <div class="field"><label class="label" for="recUntil">Repetir hasta</label><input id="recUntil" class="input" type="date" required></div>
+          </div>
+          <div id="recWeekdays"><span class="label">Días de la semana</span><div style="display:flex;gap:10px;flex-wrap:wrap"><label class="choice"><input type="checkbox" data-rec-day value="1"> Lun</label><label class="choice"><input type="checkbox" data-rec-day value="2"> Mar</label><label class="choice"><input type="checkbox" data-rec-day value="3"> Mié</label><label class="choice"><input type="checkbox" data-rec-day value="4"> Jue</label><label class="choice"><input type="checkbox" data-rec-day value="5"> Vie</label><label class="choice"><input type="checkbox" data-rec-day value="6"> Sáb</label><label class="choice"><input type="checkbox" data-rec-day value="0"> Dom</label></div></div>
+          <div id="recMonthNote" class="item-meta" hidden>Se repite el mismo día del mes. Los meses sin ese día se omiten.</div>
+          <div id="recLegacy" class="item-meta" hidden>Esta serie tenía una regla de texto. Define su repetición antes de guardarla.</div>
+          <p class="item-meta">Cada actividad se registra solo con fecha y hora de inicio. «Repetir hasta» indica el último día de la serie. Editar o eliminar afecta a toda la serie.</p>
+        </div>
+        <div class="field">
+          <label class="label" for="segmentType">Segmentación</label>
+          <select id="segmentType" class="select">
+            <option value="TODOS">Todos los USR activos</option>
+            <option value="ADM">ADM</option>
+            <option value="ROL">Rol</option>
+            <option value="GRUPO">Lista</option>
+            <option value="USR">USR individual</option>
+          </select>
+        </div>
+        <div id="segmentValuesField" class="field full" style="display:none">
+          <label id="segmentValuesLabel" class="label">Destinatarios</label>
+          <div id="segmentChoices" class="choice-grid"></div>
+        </div>
+        <div class="field full">
+          <div class="visibility-pair">
+            <div class="field"><label class="label" for="visibleFrom">Visible desde</label><input id="visibleFrom" class="input" type="datetime-local"></div>
+            <div class="field"><label class="label" for="visibleUntil">Visible hasta</label><input id="visibleUntil" class="input" type="datetime-local"></div>
+          </div>
+          <div class="help">Fechas opcionales de visibilidad.</div>
+        </div>
+        <div class="field full">
+          <label class="label" for="eventNotes">Observaciones</label>
+          <textarea id="eventNotes" class="textarea" maxlength="5000"></textarea>
+        </div>
+      </div>
+      <div id="eventValidation" class="validation" style="display:none"></div>
+    </div>
+    <div class="modal-foot">
+      <button id="deleteEvent" class="btn btn-danger" type="button" style="margin-right:auto;display:none">Eliminar</button>
+      <button class="btn btn-soft" data-close="eventModal" type="button">Cancelar</button>
+      <button id="pdfEvent" class="btn btn-soft" type="button">⇩ PDF</button>
+      <button id="saveMinutaEvent" class="btn btn-soft" type="button">Guardar minuta</button>
+      <button id="completeEvent" class="btn btn-primary" type="button">Marcar cumplida</button>
+      <button id="saveEvent" class="btn btn-primary" type="button">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- AYUDA DE TEMPORALIDAD -->
+<div id="temporalHelpModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Ayuda de temporalidad">
+  <div class="modal temporal-guide">
+    <div class="modal-head"><div class="modal-title">Temporalidad en el calendario</div><button class="close" data-close="temporalHelpModal" type="button" aria-label="Cerrar ayuda">×</button></div>
+    <div class="modal-body">
+      <div class="guide-item"><strong>Punto</strong><p>Un momento concreto. Ejemplo: reunión el martes a las 10:00.</p><div class="guide-calendar">En el calendario: aparece una vez, en ese día y hora.</div></div>
+      <div class="guide-item"><strong>Intervalo</strong><p>Un horario con inicio y fin. Ejemplo: turno el martes de 08:00 a 16:00.</p><div class="guide-calendar">En el calendario: ocupa el tiempo entre ambas horas.</div></div>
+      <div class="guide-item"><strong>Periodo</strong><p>Varias fechas. Ejemplo: capacitación del 5 al 9 de octubre.</p><div class="guide-calendar">En el calendario: se muestra durante los días comprendidos.</div></div>
+      <div class="guide-item"><strong>Recurrencia</strong><p>Se repite según una pauta. Ejemplo: reunión cada lunes a las 10:00.</p><div class="guide-calendar">En el calendario: aparece en cada fecha que cumple la pauta.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- TIPO -->
+<div id="typeModal" class="modal-backdrop" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div class="modal-head">
+      <div><div class="modal-title">Tipo de evento</div><div class="modal-sub">Clasificación visible de la EO.</div></div>
+      <button class="close" data-close="typeModal" type="button">×</button>
+    </div>
+    <div class="modal-body">
+      <input id="typeId" type="hidden">
+      <div class="form-grid">
+        <div class="field"><label class="label">Nombre</label><input id="typeName" class="input"></div>
+        <div class="field"><label class="label">Etiqueta visible</label><input id="typeLabel" class="input"></div>
+        <div class="field"><label class="label">Clave</label><input id="typeKey" class="input"></div>
+        <div class="field"><label class="label">Color</label><input id="typeColor" class="input" type="color" value="#1674d1"></div>
+        <div class="field"><label class="label">Capa</label><select id="typeLayer" class="select"><option value="">Sin capa</option></select></div>
+        <div class="field"><label class="label">Orden</label><input id="typeOrder" class="input" type="number" min="0" value="0"></div>
+        <div class="field full"><label class="check-row"><input id="typeActive" type="checkbox" checked> <span>Tipo activo</span></label></div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-soft" data-close="typeModal" type="button">Cancelar</button>
+      <button id="saveType" class="btn btn-primary" type="button">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- CAPA -->
+<div id="layerModal" class="modal-backdrop" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div class="modal-head">
+      <div><div class="modal-title">Capa</div><div class="modal-sub">Dominio operativo configurable por la EO.</div></div>
+      <button class="close" data-close="layerModal" type="button">×</button>
+    </div>
+    <div class="modal-body">
+      <input id="layerId" type="hidden">
+      <div class="form-grid">
+        <div class="field"><label class="label">Nombre</label><input id="layerName" class="input"></div>
+        <div class="field"><label class="label">Clave</label><input id="layerKey" class="input"></div>
+        <div class="field"><label class="label">Orden</label><input id="layerOrder" class="input" type="number" min="0" value="0"></div>
+        <div class="field"><label class="check-row"><input id="layerActive" type="checkbox" checked> <span>Capa activa</span></label></div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-soft" data-close="layerModal" type="button">Cancelar</button>
+      <button id="saveLayer" class="btn btn-primary" type="button">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- AUTORIZACIÓN -->
+<div id="authorizationModal" class="modal-backdrop" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div class="modal-head">
+      <div><div class="modal-title">Autorización por rol</div><div class="modal-sub">ROL → Tipos autorizados para programar.</div></div>
+      <button class="close" data-close="authorizationModal" type="button">×</button>
+    </div>
+    <div class="modal-body">
+      <label class="label">Rol</label>
+      <select id="authorizationRole" class="select"></select>
+      <label class="label" style="margin-top:10px">Tipos autorizados</label>
+      <div id="authorizationTypes" class="choice-grid"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-soft" data-close="authorizationModal" type="button">Cancelar</button>
+      <button id="saveAuthorization" class="btn btn-primary" type="button">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- LISTA -->
+<div id="listModal" class="modal-backdrop" role="dialog" aria-modal="true">
+  <div class="modal wide">
+    <div class="modal-head">
+      <div><div class="modal-title">Lista de USR</div><div class="modal-sub">Selecciona USR activos. La lista no genera interacción entre sus integrantes.</div></div>
+      <button class="close" data-close="listModal" type="button">×</button>
+    </div>
+    <div class="modal-body">
+      <input id="listId" type="hidden">
+      <label class="label">Nombre de la lista</label>
+      <input id="listName" class="input">
+      <label class="label" style="margin-top:10px">USR integrantes</label>
+      <input id="listSearch" class="search" type="search" placeholder="Buscar USR…">
+      <div id="listUsers" class="choice-grid" style="margin-top:6px"></div>
+      <label class="check-row" style="margin-top:8px"><input id="listActive" type="checkbox" checked> <span>Lista activa</span></label>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-soft" data-close="listModal" type="button">Cancelar</button>
+      <button id="saveList" class="btn btn-primary" type="button">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- CONFIRMACIÓN -->
+<div id="confirmModal" class="modal-backdrop" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div class="modal-head">
+      <div><div id="confirmTitle" class="modal-title">Confirmar</div><div id="confirmSub" class="modal-sub"></div></div>
+      <button class="close" data-close="confirmModal" type="button">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="validation error">
+        <div class="validation-title">Esta acción requiere confirmación.</div>
+        <div id="confirmText" class="validation-sub"></div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-soft" data-close="confirmModal" type="button">Cancelar</button>
+      <button id="confirmAction" class="btn btn-danger" type="button">Confirmar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const escapeHtml = v => String(v ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function alcanceTexto(g) {
+  if (!g) return 'Regla anterior';
+  const v=g.visibilidad||{};
+  return v.todos ? 'Toda la organización' : [v.porProyecto?'Por proyecto':'',...(v.roles||[]).map(r=>({DIRECCION:'Dirección',OPERACION:'Operación',INSTANCIA:'Instancia'}[r]||r)),v.instanciasIds?.length?`${v.instanciasIds.length} instancia(s)`:'',v.usuariosIds?.length?`${v.usuariosIds.length} usuario(s)`:''].filter(Boolean).join(' · ');
+}
+function alcanceFormulario(opc, g) {
+  const v=g?.visibilidad||{}, selected=g||{};
+  const opciones=(nombre,items,ids=[])=>`<details class="prg-seleccion"><summary>${nombre} · ${ids.length} seleccionado(s)</summary><input type="search" placeholder="Buscar…" aria-label="Buscar ${nombre.toLowerCase()}" data-alcance-buscar><div class="prg-opciones">${items.map(x=>`<label class="check"><input type="checkbox" data-alcance="${nombre}" value="${escapeHtml(x.id)}" ${ids.includes(x.id)?'checked':''}><span>${escapeHtml([x.folio,x.nombre].filter(Boolean).join(' · '))}</span></label>`).join('')||'<p>Sin opciones disponibles.</p>'}</div></details>`;
+  return `<fieldset class="prg-alcance"><legend>Proyectos vinculados (opcional)</legend><p>Selecciona ninguno, uno o varios.</p>${opciones('Proyectos',opc.proyectos||[],selected.proyectosIds)}</fieldset>
+  <fieldset class="prg-alcance"><legend>Visible para</legend><p>Los criterios se suman. El autor y los administradores conservan acceso.</p>
+  <label class="check"><input type="checkbox" data-alcance-todos ${v.todos?'checked':''}>Toda la organización</label>
+  <label class="check"><input type="checkbox" data-alcance-proyecto ${v.porProyecto?'checked':''}>Usuarios con acceso a los proyectos vinculados</label>
+  ${opciones('Roles',[{id:'DIRECCION',nombre:'Dirección'},{id:'OPERACION',nombre:'Operación'},{id:'INSTANCIA',nombre:'Instancia'}],v.roles)}
+  ${opciones('Instancias',opc.instancias||[],v.instanciasIds)}${opciones('Usuarios',opc.usuarios||[],v.usuariosIds)}</fieldset>
+  <fieldset class="prg-alcance"><legend>Participantes (opcional)</legend><p>La participación se registra por separado. Google Calendar sincroniza las actividades visibles para cada usuario.</p>${opciones('Participantes',opc.usuarios||[],selected.participantesIds)}</fieldset>`;
+}
+function leerAlcance(root) {
+  const ids=n=>[...root.querySelectorAll(`[data-alcance="${n}"]:checked`)].map(x=>x.value);
+  const g={version:1,proyectosIds:ids('Proyectos'),participantesIds:ids('Participantes'),visibilidad:{todos:root.querySelector('[data-alcance-todos]').checked,porProyecto:root.querySelector('[data-alcance-proyecto]').checked,roles:ids('Roles'),instanciasIds:ids('Instancias'),usuariosIds:ids('Usuarios')}};
+  const v=g.visibilidad;
+  if(v.porProyecto&&!g.proyectosIds.length)throw Error('Vincula un proyecto para usar visibilidad por proyecto.');
+  if(!v.todos&&!v.porProyecto&&!v.roles.length&&!v.instanciasIds.length&&!v.usuariosIds.length)throw Error('Selecciona quién puede ver la actividad.');
+  return g;
+}
+document.addEventListener('input',e=>{
+  if(!e.target.matches('[data-alcance-buscar]'))return;
+  const q=e.target.value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  e.target.closest('details').querySelectorAll('label').forEach(x=>x.hidden=!x.textContent.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().includes(q));
+});
+document.addEventListener('change',e=>{
+  if(!e.target.matches('[data-alcance]'))return;
+  const box=e.target.closest('details'),n=box.querySelectorAll('input[type=checkbox]:checked').length;
+  box.querySelector('summary').textContent=`${e.target.dataset.alcance} · ${n} seleccionado(s)`;
+});
+
+
+const SOURCE_HTML = "SCAD_PROGRAMACION_HTML";
+const SOURCE_VELO = "SCAD_PROGRAMACION_VELO";
+const VERSION = "v0.4.3";
+const $ = id => document.getElementById(id);
+
+let state = {
+  context:null, adminConfig:null, eventos:[], tipos:[], capas:[], responsables:[], listas:[],
+  roles:[], roleLabels:{}, autorizaciones:[], month:startMonth(new Date()), busy:false
+};
+let confirmCallback = null;
+
+function send(type,payload={}){ parent.postMessage({source:SOURCE_HTML,type,payload},"*"); }
+function clean(v){ return String(v ?? "").trim(); }
+function esc(v){ return clean(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function arr(v){ return Array.isArray(v)?v:[]; }
+function roleName(code){ return clean(state.roleLabels[code])||code; }
+function readRoleLabels(cfg){
+  const source=cfg.etiquetasRoles||cfg.rolesEtiquetas||cfg.roleLabels||{};
+  const labels={};
+  if(Array.isArray(source)) source.forEach(x=>{ const id=clean(x?.rol||x?.codigo||x?.clave); if(id)labels[id]=clean(x?.etiqueta||x?.nombre); });
+  else if(source && typeof source==="object") Object.entries(source).forEach(([id,x])=>{ labels[id]=clean(typeof x==="string"?x:x?.etiqueta||x?.nombre); });
+  arr(cfg.roles).forEach(x=>{ if(x && typeof x==="object"){ const id=clean(x.rol||x.codigo||x.clave||x.id); if(id)labels[id]=clean(x.etiqueta||x.nombre)||labels[id]; } });
+  return labels;
+}
+function startMonth(d){ return new Date(d.getFullYear(),d.getMonth(),1); }
+function endMonth(d){ return new Date(d.getFullYear(),d.getMonth()+1,1); }
+function iso(d){ return d instanceof Date && !isNaN(d) ? d.toISOString() : ""; }
+function dateOf(v){ const d=v?new Date(v):null; return d && !isNaN(d)?d:null; }
+function localInput(v){
+  const d=dateOf(v); if(!d)return "";
+  const p=n=>String(n).padStart(2,"0");
+  return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+function monthLabel(d){ return d.toLocaleDateString("es-MX",{month:"long",year:"numeric"}).replace(/^./,c=>c.toUpperCase()); }
+function setMsg(text="",kind=""){ $("msg").textContent=text; $("msg").className="msg"+(kind?` ${kind}`:""); }
+function openModal(id){ $(id).classList.add("open"); }
+function closeModal(id){ $(id).classList.remove("open"); }
+function setBusy(v){ state.busy=v===true; ['saveEvent','saveMinutaEvent','completeEvent','deleteEvent'].forEach(id=>$(id).disabled=state.busy); $("refresh").disabled=state.busy; $("newEvent").disabled=state.busy || !state.context?.puedeProgramar; }
+
+function renderContext(){
+  gestionShellInit();
+  const c=state.context;
+  $("newEvent").disabled=!c?.ok || !c?.puedeProgramar;
+  document.querySelectorAll(".config-new-event").forEach(b=>b.disabled=!c?.ok || !c?.puedeProgramar);
+}
+
+function layerColor(layer){
+  const direct=clean(layer?.color);
+  if(direct)return direct;
+  const type=state.tipos.find(t=>clean(t.capaId)===clean(layer?.id) && clean(t.color));
+  return clean(type?.color)||"#94a3b8";
+}
+function colorDot(hex){
+  const h=clean(hex).replace("#","").toLowerCase();
+  const n=parseInt(h.length===3?h.split("").map(c=>c+c).join(""):h,16);
+  if(!Number.isFinite(n))return "●";
+  const r=(n>>16)&255,g=(n>>8)&255,b=n&255;
+  if(r>190&&g<120&&b<120)return "🔴";
+  if(r>190&&g>140&&b<100)return "🟠";
+  if(r>170&&g>160&&b<120)return "🟡";
+  if(g>130&&r<150&&b<170)return "🟢";
+  if(b>150&&r<150)return "🔵";
+  if(r>120&&b>120&&g<140)return "🟣";
+  if(r>160&&g>80&&b>120)return "🩷";
+  return "⚫";
+}
+function renderSelectors(){
+  const opc=state.context?.gestionOpciones;$('gestionFiltros').hidden=!opc;
+  if(opc){const opts=(items)=>items.map(x=>`<option value="${esc(x.id)}">${esc([x.folio,x.nombre].filter(Boolean).join(' · '))}</option>`).join('');$('gFiltroProyecto').innerHTML='<option value="">Todos</option><option value="SIN">Sin proyecto</option>'+opts(opc.proyectos||[]);$('gFiltroParticipante').innerHTML='<option value="">Todos</option>'+opts(opc.usuarios||[]);}
+
+  const typeOptions=state.tipos.filter(x=>x.activo!==false).map(x=>`<option value="${esc(x.id)}">${esc(x.etiqueta||x.nombre)}</option>`).join("");
+  $("filterType").innerHTML='<option value="">Todos los tipos</option>'+typeOptions;
+  $("eventType").innerHTML='<option value="">Selecciona…</option>'+typeOptions;
+  $("filterLayer").innerHTML='<option value="">Todas las capas</option>'+state.capas.filter(x=>x.activo!==false).map(x=>`<option value="${esc(x.id)}">${colorDot(layerColor(x))} ${esc(x.nombre)}</option>`).join("");
+  $("eventResponsible").innerHTML='<option value="">Sin responsable</option>'+state.responsables.filter(x=>x.activo!==false).map(x=>`<option value="${esc(x.id)}">${esc(x.nombre||x.email)}</option>`).join("");
+  $("typeLayer").innerHTML='<option value="">Sin capa</option>'+state.capas.map(x=>`<option value="${esc(x.id)}">${esc(x.nombre)}</option>`).join("");
+}
+
+function gestionResumen(e){const g=e.gestionProgramacion,opc=state.context?.gestionOpciones;if(!g)return '';return [...(g.proyectosIds||[]).map(id=>{const p=opc?.proyectos?.find(p=>p.id===id);return [p?.folio,p?.nombre].filter(Boolean).join(' · ');}),alcanceTexto(g),...(g.participantesIds||[]).map(id=>opc?.usuarios?.find(u=>u.id===id)?.nombre)].filter(Boolean).join(' · ');}
+function filteredEvents(){
+  const q=clean($("agendaSearch").value).toLowerCase(), t=$("filterType").value, l=$("filterLayer").value;
+  return state.eventos.filter(e=>{
+    const gp=$('gFiltroProyecto').value,gu=$('gFiltroParticipante').value,gv=$('gFiltroVisibilidad').value,g=e.gestionProgramacion,ids=g?.proyectosIds||(e.vinculo?.entidad==='PROYECTO'?[e.vinculo.entidadId]:[]),v=g?.visibilidad||{};
+    if(gp&&(gp==='SIN'?ids.length:!ids.includes(gp)))return false;
+    if(gu&&!g?.participantesIds?.includes(gu))return false;
+    if(gv&&!(gv==='TODOS'?v.todos:gv==='PROYECTO'?v.porProyecto:gv==='ESPECIFICA'?(v.usuariosIds?.length||v.instanciasIds?.length):v.roles?.includes(gv)))return false;
+    if(t && clean(e.tipoId)!==t)return false;
+    if(l && clean(e.capaId)!==l)return false;
+    return !q || [e.titulo,e.observaciones,e.tipoNombre,e.responsableNombre,gestionResumen(e)].some(v=>clean(v).toLowerCase().includes(q));
+  });
+}
+function eventStart(e){ return dateOf(e.ocurrenciaInicio||e.fecha||e.inicio||e.inicioConsulta); }
+function eventEnd(e){ return dateOf(e.ocurrenciaFin||e.fin||e.finConsulta||e.fecha||e.inicio); }
+function eventColor(e){
+  const t=state.tipos.find(x=>x.id===e.tipoId);
+  return clean(e.color||t?.color)||"#1674d1";
+}
+function eventTime(e){
+  const d=eventStart(e); if(!d)return "";
+  if(e.formaTemporal==="PERIODO") return d.toLocaleDateString("es-MX",{day:"2-digit",month:"short"});
+  return d.toLocaleTimeString("es-MX",{hour:"2-digit",minute:"2-digit"});
+}
+
+function renderCalendar(){
+  const m=state.month;
+  $("periodLabel").textContent=monthLabel(m); document.querySelectorAll(".config-period").forEach(x=>x.textContent=monthLabel(m));
+  const names=["LUN","MAR","MIÉ","JUE","VIE","SÁB","DOM"];
+  let html=names.map(n=>`<div class="day-head">${n}</div>`).join("");
+  const first=(m.getDay()+6)%7;
+  const gridStart=new Date(m.getFullYear(),m.getMonth(),1-first);
+  const today=new Date(); today.setHours(0,0,0,0);
+  const events=filteredEvents();
+
+  for(let i=0;i<42;i++){
+    const d=new Date(gridStart); d.setDate(gridStart.getDate()+i);
+    const next=new Date(d); next.setDate(d.getDate()+1);
+    const dayEvents=events.filter(e=>{
+      const s=eventStart(e), f=eventEnd(e)||s;
+      return s && s<next && (e.formaTemporal==="RECURRENCIA"?s>=d:f>d);
+    });
+    const out=d.getMonth()!==m.getMonth(), isToday=d.getTime()===today.getTime();
+    html+=`<div class="day ${out?"out":""} ${isToday?"today":""}">
+      <div class="day-number">${d.getDate()}</div>
+      ${dayEvents.slice(0,4).map(e=>`<button class="event" data-event="${esc(e.id)}" style="border-left-color:${esc(eventColor(e))}" type="button">
+        <div class="event-time">${esc(eventTime(e))}</div><div class="event-title">${esc(e.titulo)}</div>
+      </button>`).join("")}
+      ${dayEvents.length>4?`<div class="item-meta">+${dayEvents.length-4} más</div>`:""}
+    </div>`;
+  }
+  $("calendarGrid").innerHTML=html;
+  [...$("calendarGrid").querySelectorAll("[data-event]")].forEach(b=>b.onclick=()=>editEvent(b.dataset.event));
+}
+
+function renderAgenda(){
+  const items=filteredEvents().slice().sort((a,b)=>(eventStart(a)?.getTime()||0)-(eventStart(b)?.getTime()||0));
+  $("agendaSub").textContent=`${items.length} ${items.length===1?"evento":"eventos"} en el periodo visible.`;
+  if(!items.length){ $("agendaList").innerHTML='<div class="empty">No hay eventos que coincidan.</div>'; return; }
+  $("agendaList").innerHTML=items.map(e=>{
+    const s=eventStart(e), t=state.tipos.find(x=>x.id===e.tipoId);
+    return `<div class="agenda-item">
+      <div class="agenda-top">
+        <div style="display:flex;gap:7px;min-width:0">
+          <span class="dot" style="background:${esc(eventColor(e))}"></span>
+          <div>
+            <div class="agenda-title">${esc(e.titulo)}</div>
+            <div class="agenda-meta">${esc(gestionResumen(e))}</div><div class="agenda-meta">${esc([s?.toLocaleString("es-MX"),t?.etiqueta||t?.nombre,e.responsableNombre].filter(Boolean).join(" · "))}</div>
+          </div>
+        </div>
+        <button class="mini" data-edit-event="${esc(e.id)}" type="button">Editar</button>
+      </div>
+    </div>`;
+  }).join("");
+  [...$("agendaList").querySelectorAll("[data-edit-event]")].forEach(b=>b.onclick=()=>editEvent(b.dataset.editEvent));
+}
+
+function renderConfig(){
+  const cfg=state.adminConfig||{};
+  const tipos=arr(cfg.tipos), capas=arr(cfg.capas), auth=arr(cfg.autorizaciones), listas=arr(cfg.listas);
+  state.roles=arr(cfg.roles).map(x=>clean(typeof x==="string"?x:x?.rol||x?.codigo||x?.clave||x?.id)).filter(Boolean);
+  state.roleLabels=readRoleLabels(cfg); state.autorizaciones=auth;
+
+  $("typeList").innerHTML=tipos.length?tipos.map(x=>`<div class="config-item"><div>
+    <div class="item-name"><span class="swatch" style="background:${esc(x.color||"#94a3b8")}"></span>${esc(x.etiqueta||x.nombre)}</div>
+    <div class="item-meta">${esc(x.clave)} · ${x.activo?'<span class="badge">ACTIVO</span>':'<span class="badge off">INACTIVO</span>'}</div>
+    </div><div class="item-actions"><button class="mini" data-type="${esc(x.id)}">Editar</button><button class="mini danger" data-del-type="${esc(x.id)}">Eliminar</button></div></div>`).join(""):'<div class="empty">No hay Tipos configurados.</div>';
+
+  $("layerList").innerHTML=capas.length?capas.map(x=>`<div class="config-item"><div>
+    <div class="item-name">${esc(x.nombre)}</div><div class="item-meta">${esc(x.clave)} · ${x.activo?'<span class="badge">ACTIVA</span>':'<span class="badge off">INACTIVA</span>'}</div>
+    </div><div class="item-actions"><button class="mini" data-layer="${esc(x.id)}">Editar</button><button class="mini danger" data-del-layer="${esc(x.id)}">Eliminar</button></div></div>`).join(""):'<div class="empty">No hay Capas configuradas.</div>';
+
+  $("authorizationList").innerHTML=auth.length?auth.map(x=>`<div class="config-item"><div>
+    <div class="item-name">${esc(roleName(x.rol))}</div><div class="item-meta">${arr(x.tipos).length} Tipos autorizados</div>
+    </div><div class="item-actions"><button class="mini" data-auth="${esc(x.rol)}">Editar</button></div></div>`).join(""):'<div class="empty">No hay autorizaciones configuradas.</div>';
+
+  $("sysListList").innerHTML=listas.length?listas.map(x=>`<div class="config-item"><div>
+    <div class="item-name">${esc(x.nombre)}</div><div class="item-meta">${arr(x.miembros).length} USR · ${x.activo?'<span class="badge">ACTIVA</span>':'<span class="badge off">INACTIVA</span>'}</div>
+    </div><div class="item-actions"><button class="mini" data-list="${esc(x.id)}">Editar</button><button class="mini danger" data-del-list="${esc(x.id)}">Eliminar</button></div></div>`).join(""):'<div class="empty">No hay Listas configuradas.</div>';
+
+  [...document.querySelectorAll("[data-type]")].forEach(b=>b.onclick=()=>openType(b.dataset.type));
+  [...document.querySelectorAll("[data-layer]")].forEach(b=>b.onclick=()=>openLayer(b.dataset.layer));
+  [...document.querySelectorAll("[data-auth]")].forEach(b=>b.onclick=()=>openAuthorization(b.dataset.auth));
+  [...document.querySelectorAll("[data-list]")].forEach(b=>b.onclick=()=>openList(b.dataset.list));
+  [...document.querySelectorAll("[data-del-type]")].forEach(b=>b.onclick=()=>confirmDelete("Tipo de evento","El Tipo se eliminará sólo si no está utilizado.",()=>send("DELETE_TYPE",{tipoId:b.dataset.delType})));
+  [...document.querySelectorAll("[data-del-layer]")].forEach(b=>b.onclick=()=>confirmDelete("Capa","La Capa se eliminará sólo si no está asignada a Tipos.",()=>send("DELETE_LAYER",{capaId:b.dataset.delLayer})));
+  [...document.querySelectorAll("[data-del-list]")].forEach(b=>b.onclick=()=>confirmDelete("Lista","La Lista se eliminará sólo si no está utilizada en Programación.",()=>send("DELETE_LIST",{listaId:b.dataset.delList})));
+}
+
+function loadEvents(){
+  const desde=startMonth(state.month), hasta=endMonth(state.month);
+  send("LOAD_EVENTS",{desde:iso(desde),hasta:iso(hasta),tipos:[],capas:[]});
+}
+
+const amEsc = v => String(v ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const amVacia = () => ({version:1,bloques:[]});
+function minutaHtml(doc) {
+  if(!doc?.bloques?.length)return '<p class="muted">Sin minuta registrada.</p>';
+  let html='',lista='';
+  for(const b of doc.bloques){
+    const nueva=b.tipo==='li'?(b.lista==='ol'?'ol':'ul'):'';
+    if(lista!==nueva){if(lista)html+=`</${lista}>`;if(nueva)html+=`<${nueva}>`;lista=nueva;}
+    const texto=(b.fragmentos||[]).map(f=>{let t=amEsc(f.texto);if(f.negrita)t=`<strong>${t}</strong>`;if(f.cursiva)t=`<em>${t}</em>`;if(f.subrayado)t=`<u>${t}</u>`;if(/^https?:\/\//i.test(f.enlace||''))t=`<a href="${amEsc(f.enlace)}" target="_blank" rel="noopener noreferrer">${t}</a>`;return t;}).join('');
+    const tag=nueva?'li':'p';html+=`<${tag}>${texto||'<br>'}</${tag}>`;
+  }
+  if(lista)html+=`</${lista}>`;
+  return html;
+}
+function minutaEditorHtml(doc, editable=true) {
+  const barra=editable?`<div class="am-barra" role="toolbar" aria-label="Formato de minuta"><button type="button" data-am-comando="bold" title="Negrita" aria-label="Negrita"><b>N</b></button><button type="button" data-am-comando="italic" title="Cursiva" aria-label="Cursiva"><i>C</i></button><button type="button" data-am-comando="underline" title="Subrayado" aria-label="Subrayado"><u>S</u></button><button type="button" data-am-comando="insertUnorderedList" aria-label="Lista con viñetas">• Lista</button><button type="button" data-am-comando="insertOrderedList" aria-label="Lista numerada">1. Lista</button><button type="button" data-am-comando="createLink" aria-label="Agregar enlace">↗ Enlace</button></div>`:'';
+  return `<section class="am-minuta"><h4>Minuta de la actividad</h4>${barra}<div class="am-editor" data-am-editor role="textbox" aria-label="Minuta de la actividad" aria-multiline="true" ${editable?'contenteditable="true"':'aria-readonly="true"'}>${doc?.bloques?.length?minutaHtml(doc):editable?'<p><br></p>':minutaHtml(doc)}</div>${editable?'<p class="muted xs">Resultados, acuerdos, responsables y fechas. Hasta 50,000 caracteres. La minuta es opcional.</p>':''}</section>`;
+}
+function leerMinuta(root) {
+  const editor=root.querySelector('[data-am-editor]');if(!editor)return amVacia();
+  const bloques=[];let actual=null;let total=0;
+  const nuevo=(tipo='p',lista='')=>{actual={tipo,lista,fragmentos:[]};bloques.push(actual);};
+  function visitar(n,estilo={}){
+    if(n.nodeType===3){if(!n.textContent)return;if(!actual)nuevo();const texto=n.textContent.replace(/\u00a0/g,' ');total+=texto.length;if(total>50000)throw Error('La minuta admite hasta 50,000 caracteres.');actual.fragmentos.push({texto,...estilo});return;}
+    if(n.nodeType!==1)return;
+    const tag=n.tagName.toLowerCase();if(['script','style','iframe','img','svg','object','video'].includes(tag))return;
+    const s={...estilo};if(['b','strong'].includes(tag))s.negrita=true;if(['i','em'].includes(tag))s.cursiva=true;if(tag==='u')s.subrayado=true;
+    if(tag==='a'){const h=n.getAttribute('href')||'';if(/^https?:\/\//i.test(h))s.enlace=h;}
+    if(tag==='li'){nuevo('li',n.parentElement?.tagName.toLowerCase()==='ol'?'ol':'ul');}
+    else if(['div','p'].includes(tag)&&n!==editor){if(actual?.fragmentos.length)actual=null;if(!actual)nuevo();}
+    else if(tag==='br'){if(actual?.fragmentos.length)actual.fragmentos.push({texto:'\n'});return;}
+    for(const c of n.childNodes)visitar(c,s);
+    if(['p','div','li'].includes(tag)&&n!==editor)actual=null;
+  }
+  for(const n of editor.childNodes)visitar(n);
+  while(bloques.length&&!bloques[0].fragmentos.some(f=>f.texto.trim()))bloques.shift();
+  while(bloques.length&&!bloques.at(-1).fragmentos.some(f=>f.texto.trim()))bloques.pop();
+  return {version:1,bloques};
+}
+function conectarMinutaEditor(root) {
+  const editor=root.querySelector('[data-am-editor]');if(!editor?.isContentEditable)return;
+  root.querySelectorAll('[data-am-comando]').forEach(b=>{b.onmousedown=e=>e.preventDefault();b.onclick=()=>{editor.focus();const c=b.dataset.amComando;let valor=null;if(c==='createLink'){valor=window.prompt('Dirección del enlace (https://…):','https://');if(!valor)return;if(!/^https?:\/\//i.test(valor)||/[\s<>"']/.test(valor)){window.alert('Indica un enlace http:// o https:// válido.');return;}}document.execCommand(c,false,valor);editor.dispatchEvent(new Event('input',{bubbles:true}));};});
+  editor.addEventListener('paste',e=>{e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain'));});
+}
+let amPdfPromise;
+async function amPdf(){
+  if(window.jspdf?.jsPDF)return window.jspdf.jsPDF;
+  if(!amPdfPromise)amPdfPromise=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js';s.onload=()=>ok(window.jspdf.jsPDF);s.onerror=()=>{amPdfPromise=null;no(Error('No fue posible cargar el generador PDF.'));};document.head.appendChild(s);});
+  return amPdfPromise;
+}
+async function exportarActividadPdf(a,eo='') {
+  const Pdf=await amPdf(),doc=new Pdf({unit:'mm',format:'a4'}),m=18,w=174;let y=24;
+  const cerrada=String(a.estado||a.cumplimiento?.estado)==='CUMPLIDA'||a.cumplimiento?.estado==='CUMPLIDO';
+  const fecha=v=>{const d=new Date(v);return isNaN(d)?'':d.toLocaleString('es-MX',{dateStyle:'medium',timeStyle:'short'});};
+  function pagina(){doc.addPage();y=22;doc.setFillColor(36,120,210);doc.rect(0,0,210,4,'F');}
+  function asegurar(h){if(y+h>275)pagina();}
+  function texto(t,tam=10,negrita=false,color=[21,37,61]){doc.setFont('helvetica',negrita?'bold':'normal');doc.setFontSize(tam);doc.setTextColor(...color);for(const l of doc.splitTextToSize(String(t),w)){asegurar(6);doc.text(l,m,y);y+=6;}}
+  doc.setFillColor(36,120,210);doc.rect(0,0,210,5,'F');texto('SCaD GESTIÓN',16,true);texto(eo,10,false,[116,128,150]);y+=4;texto(a.titulo||'Actividad',14,true);texto(cerrada?'CUMPLIDA · CERRADA':'PENDIENTE · ABIERTA',10,true,cerrada?[31,157,106]:[201,138,18]);y+=4;
+  const proyectos=a.proyectos?.map(p=>[p.folio,p.nombre].filter(Boolean).join(' · ')).join('; ')||a.proyectoNombre||'Sin proyecto';
+  const participantes=a.participantes?.map(p=>p.nombre).join(', ')||'Sin participantes registrados';
+  const meta=[['Inicio',fecha(a.inicio||a.fecha)],['Término',fecha(a.fin)],['Proyectos',proyectos],['Responsable',a.responsableNombre],['Participantes',participantes],['Lugar',a.lugar||a.ubicacion],['Detalle',a.descripcion||a.observaciones],['Registró',a.creadoPorNombre],['Cumplimiento',cerrada?[fecha(a.fechaCumplimiento||a.cumplimiento?.fecha),a.cumplidaPorNombre||a.cumplimiento?.porNombre].filter(Boolean).join(' · '):'Pendiente']];
+  for(const [k,v] of meta)if(v)texto(`${k}: ${v}`);
+  y+=4;texto('MINUTA',12,true);let num=0;
+  const bloques=a.minuta?.bloques||[];
+  if(!bloques.length)texto('Sin minuta registrada.',10,false,[116,128,150]);
+  for(const b of bloques){
+    let x=m;asegurar(7);if(b.tipo==='li'){num=b.lista==='ol'?num+1:0;doc.setFont('helvetica','normal');doc.setFontSize(10);doc.text(b.lista==='ol'?`${num}.`:'•',m,y);x+=6;}else num=0;
+    const left=b.tipo==='li'?m+6:m;
+    for(const f of b.fragmentos||[]){
+      doc.setFont('helvetica',f.negrita?(f.cursiva?'bolditalic':'bold'):(f.cursiva?'italic':'normal'));doc.setFontSize(10);doc.setTextColor(...(f.enlace?[36,120,210]:[21,37,61]));
+      for(const parte of String(f.texto||'').split(/(\s+)/)){
+        if(!parte)continue;if(parte.includes('\n')){y+=5;asegurar(6);x=left;continue;}
+        const trozos=doc.getTextWidth(parte)>w?doc.splitTextToSize(parte,w-6):[parte];
+        for(const t of trozos){const ancho=doc.getTextWidth(t);if(x+ancho>192){y+=5;asegurar(6);x=left;}if(x===left&&!t.trim())continue;if(f.enlace&&/^https?:\/\//i.test(f.enlace))doc.textWithLink(t,x,y,{url:f.enlace});else doc.text(t,x,y);if(f.subrayado)doc.line(x,y+0.7,x+ancho,y+0.7);x+=ancho;}
+      }
+    }
+    y+=7;
+  }
+  y+=4;texto('DOCUMENTOS ADJUNTOS',12,true);
+  if(!(a.archivosMinuta||[]).length)texto('Sin documentos adjuntos.',10,false,[116,128,150]);
+  for(const f of a.archivosMinuta||[])texto((f.nombreOriginal||f.nombre)+' · '+f.nombre+' · '+(f.tamano/1048576).toFixed(2)+' MB');
+  for(let i=1;i<=doc.getNumberOfPages();i++){doc.setPage(i);doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(116,128,150);doc.text(`${cerrada?'Cumplida y cerrada':'Pendiente y abierta'} · ${i}/${doc.getNumberOfPages()}`,m,287);doc.text('SCaD GESTIÓN',192,287,{align:'right'});}
+  doc.save(`Actividad_${String(a.titulo||'minuta').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9_-]/gi,'_').slice(0,80)}.pdf`);
+}
+
+function openEvent(event=null){
+  state.eventoAbierto=event;
+  const cerrada=event?.cumplimiento?.estado==='CUMPLIDO';
+  const editable=!event || event.puedeEditar===true && !cerrada;
+  document.querySelectorAll('#eventModal input,#eventModal select,#eventModal textarea').forEach(x=>x.disabled=false);
+  $("eventId").value=clean(event?.id);
+  $("eventModalTitle").textContent=event?(cerrada?"Actividad cumplida · cerrada":"Actividad programada"):"Programar actividad";
+  $("eventTitle").value=clean(event?.titulo);
+  $("eventType").value=clean(event?.tipoId);
+  $("eventResponsible").value=clean(event?.responsableId);
+  $("eventTemporal").value=clean(event?.formaTemporal)||"PUNTO";
+  $("eventStart").value=localInput(event?.fecha||event?.inicio);
+  $("eventEnd").value=localInput(event?.fin);
+  recCargar(event);
+  $("segmentType").value=clean(event?.segmentacion?.tipo||event?.segmentacionTipo)||"TODOS";
+  $("visibleFrom").value=localInput(event?.vigenciaVisibilidad?.desde||event?.visibilidadDesde);
+  $("visibleUntil").value=localInput(event?.vigenciaVisibilidad?.hasta||event?.visibilidadHasta);
+  $("eventNotes").value=clean(event?.observaciones);
+  $("deleteEvent").style.display=event?"":"none";
+  $("eventValidation").style.display="none";
+  updateTemporalFields(); renderSegmentChoices(event);
+  let area=$('gestionAlcance');if(!area){area=document.createElement('div');area.id='gestionAlcance';area.className='field full';$('eventNotes').closest('.field').before(area);}
+  const opc=state.context?.gestionOpciones;
+  area.innerHTML=opc?alcanceFormulario(opc,event?.gestionProgramacion||{proyectosIds:event?.vinculo?.entidad==='PROYECTO'?[event.vinculo.entidadId]:[],visibilidad:event?.vinculo?.entidad==='PROYECTO'?{porProyecto:true}:{todos:true}}):'';
+  $('segmentType').closest('.field').hidden=!!opc;$('segmentValuesField').hidden=!!opc;
+  if(!editable)document.querySelectorAll('#eventModal input,#eventModal select,#eventModal textarea').forEach(x=>x.disabled=true);
+  let minutaArea=$('minutaArea');if(!minutaArea){minutaArea=document.createElement('div');minutaArea.id='minutaArea';$('eventValidation').before(minutaArea);}
+  minutaArea.innerHTML=event?minutaEditorHtml(event.minuta,editable)+(cerrada?'<p class="help">Actividad cerrada: sólo consulta y PDF.</p>':'<p class="help">Marcar cumplida guarda la minuta y cierra la actividad. Después nadie podrá modificarla ni eliminarla.</p>'):'';
+  conectarMinutaEditor(minutaArea);
+  if(event){const docs=document.createElement("section");docs.id="minutaDocs";minutaArea.append(docs);cargarDocsMinuta(event,docs);}
+  $('saveEvent').style.display=editable?'':'none';
+  $('deleteEvent').style.display=event?.puedeEliminar===true&&!cerrada?'':'none';
+  $('saveMinutaEvent').style.display=event&&editable?'':'none';
+  $('completeEvent').style.display=event?.puedeCumplir===true&&!cerrada?'':'none';
+  $('pdfEvent').style.display=event?'':'none';
+  openModal("eventModal");
+}
+function editEvent(id){ const e=state.eventos.find(x=>clean(x.id)===clean(id)); if(e)openEvent(e); }
+// Reglas estructuradas v1; calendario local de la zona elegida al crear la serie.
+function prgPartes(fecha, zona) {
+  const partes = new Intl.DateTimeFormat('en-CA', { timeZone: zona, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' }).formatToParts(fecha);
+  const p = Object.fromEntries(partes.map(x => [x.type, x.value]));
+  return { y: +p.year, m: +p.month, d: +p.day, h: +p.hour, min: +p.minute, s: +p.second };
+}
+function prgFechaLocal(y, m, d, h, min, s, zona) {
+  const objetivo = Date.UTC(y, m - 1, d, h, min, s);
+  let valor = objetivo;
+  for (let i = 0; i < 4; i++) {
+    const p = prgPartes(new Date(valor), zona);
+    const ajuste = objetivo - Date.UTC(p.y, p.m - 1, p.d, p.h, p.min, p.s);
+    if (!ajuste) break;
+    valor += ajuste;
+  }
+  return new Date(valor);
+}
+function prgLeerRegla(texto) {
+  try {
+    const r = JSON.parse(texto);
+    if (r.version !== 1 || !['DIARIA', 'SEMANAL', 'MENSUAL'].includes(r.frecuencia)) return null;
+    if (!Number.isInteger(r.intervalo) || r.intervalo < 1 || r.intervalo > 365) return null;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(r.hasta)) return null;
+    const fecha = new Date(r.hasta + 'T00:00:00Z');
+    if (isNaN(fecha.getTime()) || fecha.toISOString().slice(0, 10) !== r.hasta) return null;
+    if (r.frecuencia === 'SEMANAL' && (!Array.isArray(r.dias) || !r.dias.length || r.dias.some(d => !Number.isInteger(d) || d < 0 || d > 6))) return null;
+    new Intl.DateTimeFormat('en', { timeZone: r.zona });
+    if (typeof r.zona !== 'string' || !r.zona) return null;
+    return { version: 1, frecuencia: r.frecuencia, intervalo: r.intervalo, dias: r.frecuencia === 'SEMANAL' ? [...new Set(r.dias)].sort() : [], hasta: r.hasta, zona: r.zona };
+  } catch (_) { return null; }
+}
+function prgFinSerie(regla, inicio, fin) {
+  const [y, m, d] = regla.hasta.split('-').map(Number);
+  return prgFechaLocal(y, m, d + 1, 0, 0, 0, regla.zona);
+}
+function prgExpandirSerie(evento, desde, hasta) {
+  const regla = prgLeerRegla(evento.reglaRecurrencia);
+  if (!regla) return [evento]; // Las reglas antiguas de texto se conservan sin reinterpretarlas.
+  const inicio = new Date(evento.inicio);
+  const duracion = 0;
+  if (isNaN(inicio.getTime())) return [];
+  const p = prgPartes(inicio, regla.zona);
+  const diaBase = Date.UTC(p.y, p.m - 1, p.d);
+  const semanaBase = diaBase - ((new Date(diaBase).getUTCDay() + 6) % 7) * 86400000;
+  const limite = Date.parse(regla.hasta + 'T00:00:00Z');
+  const consulta = prgPartes(new Date(desde.getTime() - duracion), regla.zona);
+  const consultaFin = prgPartes(hasta, regla.zona);
+  const primerDia = Math.max(diaBase, Date.UTC(consulta.y, consulta.m - 1, consulta.d));
+  const ultimoDia = Math.min(limite, Date.UTC(consultaFin.y, consultaFin.m - 1, consultaFin.d));
+  const salida = [];
+  for (let dia = primerDia; dia <= ultimoDia; dia += 86400000) {
+    const fecha = new Date(dia);
+    const dias = Math.round((dia - diaBase) / 86400000);
+    const semanas = Math.floor((dia - semanaBase) / (7 * 86400000));
+    const meses = (fecha.getUTCFullYear() - p.y) * 12 + fecha.getUTCMonth() + 1 - p.m;
+    const coincide = regla.frecuencia === 'DIARIA' ? dias % regla.intervalo === 0
+      : regla.frecuencia === 'SEMANAL' ? semanas % regla.intervalo === 0 && regla.dias.includes(fecha.getUTCDay())
+      : meses % regla.intervalo === 0 && fecha.getUTCDate() === p.d;
+    if (!coincide) continue;
+    const ocurrencia = prgFechaLocal(fecha.getUTCFullYear(), fecha.getUTCMonth() + 1, fecha.getUTCDate(), p.h, p.min, p.s, regla.zona);
+    const cierre = new Date(ocurrencia.getTime() + duracion);
+    if (ocurrencia < inicio || ocurrencia >= hasta || ocurrencia < desde) continue;
+    salida.push({ ...evento, ocurrenciaInicio: ocurrencia.toISOString(), ocurrenciaFin: cierre.toISOString() });
+  }
+  return salida;
+}
+
+function recActualizar(){
+  const f=$("recFrequency").value;
+  $("recUnit").textContent={DIARIA:"día(s)",SEMANAL:"semana(s)",MENSUAL:"mes(es)"}[f]||"";
+  $("recWeekdays").hidden=f!=="SEMANAL";$("recMonthNote").hidden=f!=="MENSUAL";
+}
+function recCargar(evento){
+  const r=prgLeerRegla(evento?.reglaRecurrencia||"");
+  $("recFrequency").value=r?.frecuencia||"SEMANAL";$("recInterval").value=r?.intervalo||1;
+  const inicio=dateOf(evento?.inicio)||new Date(), limite=new Date(inicio);limite.setMonth(limite.getMonth()+3);
+  $("recUntil").value=r?.hasta||localInput(limite).slice(0,10);
+  document.querySelectorAll('[data-rec-day]').forEach(c=>c.checked=(r?.dias||[inicio.getDay()]).includes(Number(c.value)));
+  $("recLegacy").hidden=!(evento?.formaTemporal==="RECURRENCIA"&&!r);
+  $("recLegacy").dataset.zona=r?.zona||Intl.DateTimeFormat().resolvedOptions().timeZone||"America/Mexico_City";
+  recActualizar();
+}
+function recGuardar(){
+  const r=prgLeerRegla(JSON.stringify({version:1,frecuencia:$("recFrequency").value,intervalo:Number($("recInterval").value),dias:[...document.querySelectorAll('[data-rec-day]:checked')].map(c=>Number(c.value)),hasta:$("recUntil").value,zona:$("recLegacy").dataset.zona||"America/Mexico_City"}));
+  if(!r)throw Error("Completa la frecuencia, el intervalo, los días y la fecha de término de la repetición.");
+  if(r.hasta<$("eventStart").value.slice(0,10))throw Error("La fecha de término de la repetición debe ser igual o posterior al inicio.");
+  return JSON.stringify(r);
+}
+$("recFrequency").onchange=recActualizar;
+
+function updateTemporalFields(){
+  const t=$("eventTemporal").value;
+  $("eventEndField").style.display=["PUNTO","RECURRENCIA"].includes(t)?"none":"block";
+  $("eventRuleField").style.display=t==="RECURRENCIA"?"block":"none";
+}
+function renderSegmentChoices(event=null){
+  const type=$("segmentType").value;
+  const box=$("segmentChoices"), field=$("segmentValuesField");
+  if(["TODOS","ADM"].includes(type)){ field.style.display="none"; box.innerHTML=""; return; }
+  field.style.display="block";
+  let items=[], selected=[];
+  if(type==="ROL"){ $("segmentValuesLabel").textContent="Roles"; items=state.roles.map(r=>({id:r,name:roleName(r)})); selected=arr(event?.segmentacion?.roles||event?.segmentosRol); }
+  if(type==="GRUPO"){ $("segmentValuesLabel").textContent="Listas"; items=state.listas.map(x=>({id:x.id,name:x.nombre})); selected=arr(event?.segmentacion?.grupos||event?.segmentosGrupo); }
+  if(type==="USR"){ $("segmentValuesLabel").textContent="USR"; items=state.responsables.filter(x=>x.activo!==false).map(x=>({id:x.id,name:x.nombre||x.email})); selected=arr(event?.segmentacion?.usuarios||event?.segmentosUsr); }
+  box.innerHTML=items.length?items.map(x=>`<label class="choice"><input type="checkbox" value="${esc(x.id)}" ${selected.includes(x.id)?"checked":""}> <span>${esc(x.name)}</span></label>`).join(""):'<div class="empty">No hay opciones disponibles.</div>';
+}
+function saveEvent(){
+  if(state.busy)return;
+  const temporal=$("eventTemporal").value, segment=$("segmentType").value;
+  const selected=[...$("segmentChoices").querySelectorAll("input:checked")].map(x=>x.value);
+  const evento={
+    revision:state.eventoAbierto?.revision||"",
+    id:clean($("eventId").value),titulo:clean($("eventTitle").value),tipoId:$("eventType").value,
+    responsableId:$("eventResponsible").value,formaTemporal:temporal,observaciones:clean($("eventNotes").value),
+    segmentacion:{tipo:segment,roles:segment==="ROL"?selected:[],grupos:segment==="GRUPO"?selected:[],usuarios:segment==="USR"?selected:[]},
+    vigenciaVisibilidad:{desde:$("visibleFrom").value||"",hasta:$("visibleUntil").value||""}
+  };
+  if(temporal==="PUNTO") evento.fecha=$("eventStart").value;
+  else { evento.inicio=$("eventStart").value; evento.fin=$("eventEnd").value; }
+  if(temporal==="RECURRENCIA"){
+    try { evento.reglaRecurrencia=recGuardar(); }
+    catch(error){showEventError(error.message);return;}
+    const inicio=dateOf(evento.inicio);
+    if(!inicio){showEventError("Indica la fecha y hora de inicio.");return;}
+    evento.inicio=inicio.toISOString();delete evento.fin;
+  }
+  if(state.context?.gestionOpciones){try{evento.gestionProgramacion=leerAlcance($('gestionAlcance'));evento.segmentacion={tipo:'TODOS'};}catch(error){showEventError(error.message);return;}}
+  for(const key of ['fecha','inicio','fin']){if(evento[key]){const d=dateOf(evento[key]);if(!d){showEventError('Indica una fecha válida.');return;}evento[key]=d.toISOString();}}
+  for(const key of ['desde','hasta']){const valor=evento.vigenciaVisibilidad[key];if(valor){const d=dateOf(valor);if(!d){showEventError('Indica una vigencia válida.');return;}evento.vigenciaVisibilidad[key]=d.toISOString();}}
+  setBusy(true);send("SAVE_EVENT",{evento});
+}
+function showEventError(msg){
+  $("eventValidation").style.display="block"; $("eventValidation").className="validation error";
+  $("eventValidation").innerHTML=`<div class="validation-title">No fue posible guardar.</div><div class="validation-sub">${esc(msg)}</div>`;
+}
+
+function openType(id=""){
+  const x=arr(state.adminConfig?.tipos).find(v=>v.id===id);
+  $("typeId").value=clean(x?.id); $("typeName").value=clean(x?.nombre); $("typeLabel").value=clean(x?.etiqueta);
+  $("typeKey").value=clean(x?.clave); $("typeColor").value=clean(x?.color)||"#1674d1"; $("typeLayer").value=clean(x?.capaId);
+  $("typeOrder").value=Number(x?.orden)||0; $("typeActive").checked=x?x.activo!==false:true; openModal("typeModal");
+}
+function openLayer(id=""){
+  const x=arr(state.adminConfig?.capas).find(v=>v.id===id);
+  $("layerId").value=clean(x?.id); $("layerName").value=clean(x?.nombre); $("layerKey").value=clean(x?.clave);
+  $("layerOrder").value=Number(x?.orden)||0; $("layerActive").checked=x?x.activo!==false:true; openModal("layerModal");
+}
+function openAuthorization(role=""){
+  $("authorizationRole").innerHTML=state.roles.map(r=>`<option value="${esc(r)}">${esc(roleName(r))}</option>`).join("");
+  $("authorizationRole").value=role||state.roles[0]||"";
+  const current=state.autorizaciones.find(x=>x.rol===$("authorizationRole").value);
+  $("authorizationTypes").innerHTML=state.tipos.map(t=>`<label class="choice"><input type="checkbox" value="${esc(t.id)}" ${arr(current?.tipos).includes(t.id)?"checked":""}> <span>${esc(t.etiqueta||t.nombre)}</span></label>`).join("");
+  openModal("authorizationModal");
+}
+function openList(id=""){
+  const x=arr(state.adminConfig?.listas).find(v=>v.id===id);
+  $("listId").value=clean(x?.id); $("listName").value=clean(x?.nombre); $("listActive").checked=x?x.activo!==false:true; $("listSearch").value="";
+  renderListUsers(arr(x?.miembros)); openModal("listModal");
+}
+function renderListUsers(selected=[]){
+  const q=clean($("listSearch").value).toLowerCase();
+  const users=arr(state.adminConfig?.usuarios).filter(u=>u.activo!==false && (!q||[u.nombre,u.email,u.codigoUSR].some(v=>clean(v).toLowerCase().includes(q))));
+  $("listUsers").innerHTML=users.length?users.map(u=>`<label class="choice"><input type="checkbox" value="${esc(u.id)}" ${selected.includes(u.id)?"checked":""}> <span><b>${esc(u.nombre||u.email)}</b><br><span class="item-meta">${esc(u.email||u.codigoUSR)}</span></span></label>`).join(""):'<div class="empty">No hay USR activos que coincidan.</div>';
+}
+function confirmDelete(title,text,callback){
+  $("confirmAction").textContent="Eliminar"; $("confirmTitle").textContent=title; $("confirmSub").textContent="Eliminar"; $("confirmText").textContent=text; confirmCallback=callback; openModal("confirmModal");
+}
+
+[...document.querySelectorAll(".tab")].forEach(b=>b.onclick=()=>{
+  const view=b.dataset.view;
+  document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.dataset.view===view));
+  document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===`view-${view}`));
+  if(view==="configuracion"){send("LOAD_ADMIN_CONFIG");cargarDrivePrg();}
+});
+[...document.querySelectorAll("[data-close]")].forEach(b=>b.onclick=()=>!state.busy&&closeModal(b.dataset.close));
+[...document.querySelectorAll(".modal-backdrop")].forEach(m=>m.onclick=e=>{if(e.target===m&&!state.busy)closeModal(m.id)});
+
+$("refresh").onclick=()=>{ setBusy(true); setMsg("Actualizando…"); send("INIT"); };
+$("prevMonth").onclick=()=>{ state.month=new Date(state.month.getFullYear(),state.month.getMonth()-1,1); loadEvents(); };
+$("nextMonth").onclick=()=>{ state.month=new Date(state.month.getFullYear(),state.month.getMonth()+1,1); loadEvents(); };
+$("today").onclick=()=>{ state.month=startMonth(new Date()); loadEvents(); };
+$("newEvent").onclick=()=>openEvent();
+// v0.1.6: regreso al panel que aloja la pantalla (mensaje HOME, opcional para la página).
+// El menú principal utiliza el puente de navegación de GESTIÓN.
+document.querySelectorAll(".config-prev").forEach(b=>b.onclick=()=>{ state.month=new Date(state.month.getFullYear(),state.month.getMonth()-1,1); loadEvents(); renderCalendar(); });
+document.querySelectorAll(".config-next").forEach(b=>b.onclick=()=>{ state.month=new Date(state.month.getFullYear(),state.month.getMonth()+1,1); loadEvents(); renderCalendar(); });
+document.querySelectorAll(".config-today").forEach(b=>b.onclick=()=>{ state.month=startMonth(new Date()); loadEvents(); renderCalendar(); });
+document.querySelectorAll(".config-refresh").forEach(b=>b.onclick=()=>{ setBusy(true); setMsg("Actualizando…"); send("INIT"); });
+document.querySelectorAll(".config-new-event").forEach(b=>b.onclick=()=>openEvent());
+
+function updateProgramViews(){
+  const calendarOn=$("toggleCalendar").classList.contains("active");
+  const agendaOn=$("toggleAgenda").classList.contains("active");
+  const layout=document.querySelector("#view-programacion .program-layout");
+  layout.classList.toggle("calendar-only",calendarOn&&!agendaOn);
+  layout.classList.toggle("agenda-only",!calendarOn&&agendaOn);
+  $("calendarPanel").style.display=calendarOn?"":"none";
+  $("agendaPanel").style.display=agendaOn?"":"none";
+  $("toggleCalendar").setAttribute("aria-pressed",String(calendarOn));
+  $("toggleAgenda").setAttribute("aria-pressed",String(agendaOn));
+}
+function toggleProgramView(button,other){
+  const isActive=button.classList.contains("active");
+  if(isActive && !other.classList.contains("active"))return;
+  button.classList.toggle("active");
+  updateProgramViews();
+}
+$("toggleCalendar").onclick=()=>toggleProgramView($("toggleCalendar"),$("toggleAgenda"));
+$("toggleAgenda").onclick=()=>toggleProgramView($("toggleAgenda"),$("toggleCalendar"));
+updateProgramViews();
+
+['gFiltroProyecto','gFiltroParticipante','gFiltroVisibilidad'].forEach(id=>$(id).onchange=()=>{renderCalendar();renderAgenda();});
+$("filterType").onchange=()=>{renderCalendar();renderAgenda()};
+$("filterLayer").onchange=()=>{renderCalendar();renderAgenda()};
+$("agendaSearch").oninput=()=>{renderCalendar();renderAgenda()};
+$("eventTemporal").onchange=updateTemporalFields;
+$("temporalInfo").onclick=()=>openModal("temporalHelpModal");
+$("segmentType").onchange=()=>renderSegmentChoices();
+$("saveEvent").onclick=saveEvent;
+function intervenirMinuta(operacionGestion){
+  if(state.busy)return;
+  const e=state.eventoAbierto;if(!e)return;
+  let minuta;try{minuta=leerMinuta($('minutaArea'));}catch(error){showEventError(error.message);return;}
+  const guardar=()=>{setBusy(true);send('SAVE_EVENT',{evento:{id:e.id,revision:e.revision,operacionGestion,minuta}});};
+  if(operacionGestion==='CUMPLIR'){
+    $('confirmTitle').textContent='Marcar cumplida';$('confirmSub').textContent='Guardar y cerrar actividad';
+    $('confirmText').textContent='Se guardará la minuta y la actividad quedará cumplida y cerrada. Nadie podrá modificarla ni eliminarla, incluido el administrador.';
+    $('confirmAction').textContent='Guardar y marcar cumplida';confirmCallback=guardar;openModal('confirmModal');
+  }else guardar();
+}
+$('saveMinutaEvent').onclick=()=>intervenirMinuta('MINUTA');
+$('completeEvent').onclick=()=>intervenirMinuta('CUMPLIR');
+$('pdfEvent').onclick=async()=>{
+  const e=state.eventoAbierto;if(!e)return;
+  const opciones=state.context?.gestionOpciones;
+  const a={...e,inicio:e.ocurrenciaInicio||e.fecha||e.inicio,lugar:e.ubicacion,descripcion:e.observaciones,
+    proyectos:(e.gestionProgramacion?.proyectosIds||[]).map(id=>opciones?.proyectos?.find(p=>p.id===id)).filter(Boolean),
+    participantes:(e.gestionProgramacion?.participantesIds||[]).map(id=>opciones?.usuarios?.find(u=>u.id===id)).filter(Boolean),
+    responsableNombre:state.responsables.find(u=>u.id===e.responsableId)?.nombre||''};
+  try{a.archivosMinuta=(await minRpc("MIN_DOC_LISTAR",{actividadId:e.id})).archivos;await exportarActividadPdf(a,state.context?.eo?.nombre||state.context?.codigoEO||'');}catch(error){showEventError(error.message);}
+};
+$("deleteEvent").onclick=()=>confirmDelete("Evento","El evento será eliminado de Programación.",()=>send("DELETE_EVENT",{eventoId:$("eventId").value}));
+$("newType").onclick=()=>openType();
+$("newLayer").onclick=()=>openLayer();
+$("newAuthorization").onclick=()=>openAuthorization();
+$("newList").onclick=()=>openList();
+$("listSearch").oninput=()=>{
+  const selected=[...$("listUsers").querySelectorAll("input:checked")].map(x=>x.value);
+  renderListUsers(selected);
+};
+$("authorizationRole").onchange=()=>openAuthorization($("authorizationRole").value);
+
+$("saveType").onclick=()=>send("SAVE_TYPE",{tipo:{
+  id:$("typeId").value,nombre:$("typeName").value,etiqueta:$("typeLabel").value,clave:$("typeKey").value,
+  color:$("typeColor").value,capaId:$("typeLayer").value,orden:Number($("typeOrder").value)||0,activo:$("typeActive").checked
+}});
+$("saveLayer").onclick=()=>send("SAVE_LAYER",{capa:{
+  id:$("layerId").value,nombre:$("layerName").value,clave:$("layerKey").value,
+  orden:Number($("layerOrder").value)||0,activo:$("layerActive").checked
+}});
+$("saveAuthorization").onclick=()=>send("SAVE_AUTHORIZATION",{
+  rol:$("authorizationRole").value,
+  tipos:[...$("authorizationTypes").querySelectorAll("input:checked")].map(x=>x.value)
+});
+$("saveList").onclick=()=>send("SAVE_LIST",{lista:{
+  id:$("listId").value,nombre:$("listName").value,activo:$("listActive").checked,
+  miembros:[...$("listUsers").querySelectorAll("input:checked")].map(x=>x.value)
+}});
+$("confirmAction").onclick=()=>{ const cb=confirmCallback; confirmCallback=null; closeModal("confirmModal"); if(cb)cb(); };
+
+window.addEventListener("message",event=>{
+  const m=event.data||{}; if(m.source!==SOURCE_VELO)return;
+  const p=m.payload||{};
+  switch(m.type){
+    case "CONTEXT":
+      state.context=p; renderContext(); setBusy(false);
+      if(p.ok){ state.tipos=arr(p.tipos);state.capas=arr(p.capas);state.responsables=arr(p.responsables);state.listas=arr(p.listas);state.roles=arr(p.roles).map(x=>clean(typeof x==="string"?x:x?.rol||x?.codigo||x?.clave||x?.id)).filter(Boolean);state.roleLabels=readRoleLabels(p); renderSelectors(); loadEvents(); }
+      else setMsg(p.mensaje||"No fue posible validar el contexto.","error");
+      break;
+    case "EVENTS":
+      state.eventos=arr(p.eventos); setBusy(false); renderCalendar();renderAgenda();setMsg(""); break;
+    case "ADMIN_CONFIG":
+      state.adminConfig=p;
+      if(p.ok){
+        state.tipos=arr(p.tipos);state.capas=arr(p.capas);state.listas=arr(p.listas);
+        state.responsables=arr(p.usuarios);renderSelectors();renderConfig();setMsg("");
+      } else setMsg(p.mensaje||"No fue posible cargar configuración.","error");
+      setBusy(false); break;
+    case "SAVED_EVENT":
+      setBusy(false);
+      if(p.ok){closeModal("eventModal");setMsg(p.mensaje||"Evento guardado.","ok");loadEvents();}
+      else showEventError(p.mensaje||"El backend rechazó la operación."); break;
+    case "DELETED_EVENT":
+      if(p.ok){closeModal("eventModal");setMsg(p.mensaje||"Evento eliminado.","ok");loadEvents();}
+      else setMsg(p.mensaje||"No fue posible eliminar el evento.","error"); break;
+    case "CONFIG_SAVED":
+    case "CONFIG_DELETED":
+      if(p.ok){
+        ["typeModal","layerModal","authorizationModal","listModal"].forEach(closeModal);
+        setMsg(p.mensaje||"Configuración actualizada.","ok"); send("LOAD_ADMIN_CONFIG"); send("INIT");
+      } else setMsg(p.mensaje||"No fue posible actualizar la configuración.","error");
+      break;
+    case "ERROR":
+      setBusy(false);setMsg(p.mensaje||"Ocurrió un error en Programación.","error");break;
+  }
+});
+
+renderCalendar();
+send("READY");
+
+function gestionShellInit(){parent.postMessage({source:'SCAD_GESTION_SHELL',type:'INIT'},'*');}
+window.addEventListener('message',e=>{
+ const m=e.data||{};if(m.source!=='SCAD_GESTION_SHELL_VELO'||m.type!=='CONTEXT')return;
+ const tabs=Array.isArray(m.payload?.tabs)?m.payload.tabs:[];
+ $('gestionTabs').innerHTML=tabs.map(t=>`<button type="button" data-gestion-bloque="${esc(t.id)}" class="${t.id==='programacion'?'on':''}" ${t.id==='programacion'?'aria-current="page"':''}>${esc(t.nombre)}</button>`).join('');
+});
+document.addEventListener('click',e=>{
+ const menu=e.target.closest('[data-gestion-bloque]'),home=e.target.closest('[data-home]'),logout=e.target.closest('[data-logout]');
+ if(menu){if(menu.dataset.gestionBloque==='programacion')return;parent.postMessage({source:'SCAD_GESTION_SHELL',type:'NAVIGATE',payload:{bloque:menu.dataset.gestionBloque}},'*');}
+ if(home||logout)parent.postMessage({source:'SCAD_GESTION_SHELL',type:home?'IR_APP':'CERRAR_SESION'},'*');
+});
+function cargarScriptDrive(src) {
+  return new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = src; script.async = true; script.onload = resolve;
+    script.onerror = () => reject(new Error('No fue posible cargar el selector de Google.'));
+    document.head.appendChild(script);
+  });
+}
+let DRIVE_LIBRERIAS = null;
+function libreriasDrive() {
+  if (!DRIVE_LIBRERIAS) DRIVE_LIBRERIAS = Promise.all([
+    cargarScriptDrive('https://accounts.google.com/gsi/client'),
+    cargarScriptDrive('https://apis.google.com/js/api.js')
+  ]).then(() => new Promise((resolve, reject) => {
+    gapi.load('picker', { callback: resolve, onerror: () => reject(new Error('Google Picker no está disponible.')) });
+  })).catch(error => { DRIVE_LIBRERIAS = null; throw error; });
+  return DRIVE_LIBRERIAS;
+}
+function origenSuperiorDrive() {
+  const origenes = window.location.ancestorOrigins;
+  if (origenes && origenes.length) return origenes[origenes.length - 1];
+  try { if (document.referrer) return new URL(document.referrer).origin; } catch (_) {}
+  return 'https://www.scad.mx';
+}
+async function subirDocumentoDrive(uploadUrl, file, alAvanzar) {
+  const BLOQUE = 8 * 1024 * 1024;
+  let inicio = 0, fallos = 0;
+  const enviar = (body, rango, desde = 0) => new Promise((resolve, reject) => {
+    const x = new XMLHttpRequest();
+    x.open('PUT', uploadUrl);
+    x.setRequestHeader('Content-Type', file.type || 'application/octet-stream');
+    x.setRequestHeader('Content-Range', rango);
+    x.timeout = 180000;
+    x.upload.onprogress = e => { if (e.lengthComputable && alAvanzar && body) alAvanzar(Math.min(99, Math.round((desde + e.loaded) / file.size * 100))); };
+    x.onload = () => resolve({ status: x.status, range: x.getResponseHeader('Range'), text: x.responseText });
+    x.onerror = x.ontimeout = () => reject(new ErrorCarga('Se interrumpió la carga. Reintenta sin cerrar esta ventana.', 'CARGA_RED'));
+    x.send(body);
+  });
+  const evaluar = r => {
+    if (r.status >= 200 && r.status < 300) {
+      let meta; try { meta = JSON.parse(r.text); } catch (_) { throw new ErrorCarga('Google respondió algo inesperado.'); }
+      if (!meta.id) throw new ErrorCarga('Google no confirmó el archivo.');
+      alAvanzar?.(100); return meta;
+    }
+    if (r.status === 308) {
+      const m = /^bytes=0-(\d+)$/.exec(r.range || '');
+      const siguiente = m ? Number(m[1]) + 1 : 0;
+      if (!Number.isSafeInteger(siguiente) || siguiente > file.size) throw new ErrorCarga('Google informó un avance inválido.');
+      inicio = siguiente; return null;
+    }
+    if (r.status >= 500 || r.status === 429) throw new ErrorCarga('Google no respondió. Reintentando…', 'CARGA_RED');
+    throw new ErrorCarga(`Google Drive rechazó la carga (${r.status}). Inicia la carga de nuevo.`, 'CARGA_SESION');
+  };
+  while (inicio < file.size) {
+    try {
+      const fin = Math.min(inicio + BLOQUE, file.size);
+      const anterior = inicio;
+      const meta = evaluar(await enviar(file.slice(inicio, fin), `bytes ${inicio}-${fin - 1}/${file.size}`, inicio));
+      if (meta) return meta;
+      if (inicio <= anterior) throw new ErrorCarga('Google no confirmó el avance.', 'CARGA_RED');
+      fallos = 0;
+    } catch (error) {
+      if (error.code !== 'CARGA_RED' || ++fallos > 3) throw error;
+      await new Promise(r => setTimeout(r, 1000 * 2 ** fallos));
+      try { const meta = evaluar(await enviar(null, `bytes */${file.size}`)); if (meta) return meta; }
+      catch (e) { if (e.code !== 'CARGA_RED') throw e; }
+    }
+  }
+  throw new ErrorCarga('Google no confirmó el cierre de la carga. Intenta de nuevo.');
+}
+
+class ErrorCarga extends Error { constructor(mensaje, code = '') { super(mensaje); this.code = code; } }
+
+
+const minPendientes=new Map();
+let minRpcId=0,prgPicker=null;
+function minRpc(accion,datos={}){
+  return new Promise((resolve,reject)=>{
+    const requestId=String(++minRpcId),timer=setTimeout(()=>{minPendientes.delete(requestId);reject(Error('El panel no respondió. Intenta nuevamente.'));},90000);
+    minPendientes.set(requestId,{resolve,reject,timer});
+    parent.postMessage({source:'SCAD_GESTION_SHELL',type:'DRIVE_PRG_RPC',payload:{accion,datos,origen:location.origin,requestId}},'*');
+  });
+}
+window.addEventListener('message',e=>{
+  const m=e.data||{};if(e.source!==parent||m.source!=='SCAD_GESTION_SHELL_VELO'||m.type!=='DRIVE_PRG_RESULT')return;
+  const q=minPendientes.get(m.payload?.requestId);if(!q)return;
+  clearTimeout(q.timer);minPendientes.delete(m.payload.requestId);
+  const r=m.payload.resultado;if(r?.ok)q.resolve(r);else q.reject(Error(r?.mensaje||'Operación no disponible.'));
+});
+async function cargarDrivePrg(){
+  const b=$('prgDriveChoose'),label=$('prgDriveLabel'),status=$('prgDriveStatus');
+  try{
+    const r=await minRpc('ESTADO');label.textContent='Carpeta de documentos: '+(r.nombre||'Sin configurar')+(r.pendiente?' · Por ratificar':'');
+    b.style.display=r.puedeConfigurar?'inline-flex':'none';
+    if(r.puedeConfigurar){b.disabled=true;prgPicker=await minRpc('PICKER');await libreriasDrive();b.disabled=false;}
+  }catch(e){status.textContent=e.message;}
+}
+$('prgDriveChoose').onclick=()=>{
+  const b=$('prgDriveChoose'),status=$('prgDriveStatus'),cfg=prgPicker;
+  if(!cfg)return;
+  try{
+    const client=google.accounts.oauth2.initTokenClient({client_id:cfg.clientId,scope:'https://www.googleapis.com/auth/drive.file',error_callback:()=>{status.textContent='No se completó la selección.';},hint:cfg.cuentaEmail||'',callback:async r=>{
+      if(r.error||!r.access_token){status.textContent='Google no autorizó la selección.';return;}
+      try{
+        const a=await fetch('https://www.googleapis.com/drive/v3/about?fields=user(emailAddress)',{headers:{Authorization:'Bearer '+r.access_token}});
+        if(!a.ok)throw Error('No fue posible verificar la cuenta de Google.');
+        const identidad=(await a.json()).user?.emailAddress;
+        if(!identidad||(!cfg.permiteCuentaDistinta&&identidad.toLowerCase()!==cfg.cuentaEmail.toLowerCase())){status.textContent='Selecciona la cuenta conectada: '+cfg.cuentaEmail;return;}
+      }catch(e){status.textContent=e.message;return;}
+      const view=new google.picker.DocsView(google.picker.ViewId.FOLDERS).setIncludeFolders(true).setSelectFolderEnabled(true);
+      new google.picker.PickerBuilder().setDeveloperKey(cfg.apiKey).setAppId(cfg.projectNumber).setOAuthToken(r.access_token).setOrigin(origenSuperiorDrive()).addView(view).setCallback(async data=>{
+        if(data.action!==google.picker.Action.PICKED)return;
+        const f=data.docs?.[0];if(!f?.id)return;
+        b.disabled=true;status.textContent='Vinculando…';
+        try{const resultado=await minRpc('VINCULAR',{carpetaId:f.id,repositorioId:cfg.repositorioId});$('prgDriveLabel').textContent='Carpeta de documentos: '+resultado.nombre;status.textContent='Carpeta vinculada. Las cargas anteriores conservan su ubicación.';}
+        catch(e){status.textContent=e.message;}finally{b.disabled=false;}
+      }).build().setVisible(true);
+    }});client.requestAccessToken({prompt:'select_account'});
+  }catch(e){status.textContent=e.message;}
+};
+async function cargarDocsMinuta(event,area){
+  area.innerHTML='<div class="config-title">Documentos de la minuta</div><p class="help">Consultando documentos…</p>';
+  try{
+    const r=await minRpc('MIN_DOC_LISTAR',{actividadId:event.id});
+    if(!area.isConnected||state.eventoAbierto!==event)return;
+    event.archivosMinuta=r.archivos||[];
+    area.innerHTML='<div class="config-title">Documentos de la minuta</div>'+event.archivosMinuta.map(f=>'<div style="display:flex;gap:8px;align-items:center;margin:5px 0"><span style="flex:1;overflow-wrap:anywhere">'+esc(f.nombreOriginal||f.nombre)+' <small>'+esc(f.nombre)+'</small></span><a target="_blank" rel="noopener noreferrer" href="https://gestion.scad.mx/#/programacion/'+encodeURIComponent(event.id)+'">Consultar en app ↗</a></div>').join('')+(event.archivosMinuta.length?'':'<p class="help">Sin documentos adjuntos.</p>');
+    if(!r.puedeAdjuntar)return;
+    if(!r.configurado){area.insertAdjacentHTML('beforeend','<p class="help">Configura la carpeta de Drive de Programación para adjuntar documentos.</p>');return;}
+    area.insertAdjacentHTML('beforeend','<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><input type="file" multiple aria-label="Documentos de la minuta"><button class="btn btn-soft" type="button">Adjuntar documentos</button></div><p class="help" role="status"></p>');
+    const input=area.querySelector('input'),btn=area.querySelector('button'),status=area.querySelector('[role=status]');
+    let cola=null,subido=null;
+    btn.onclick=async()=>{
+      if(state.busy)return;
+      if(!cola){cola=Array.from(input.files||[]);if(!cola.length||cola.some(f=>!f.size||f.size>1073741824)){cola=null;status.textContent='Selecciona documentos de hasta 1 GB.';return;}}
+      setBusy(true);btn.disabled=true;input.disabled=true;
+      try{
+        while(cola.length){
+          const f=cola[0];status.textContent='Cargando '+f.name;
+          if(!subido){const prep=await minRpc('MIN_CARGA_PREPARAR',{actividadId:event.id,nombreArchivo:f.name,mimeType:f.type,tamano:f.size});const meta=await subirDocumentoDrive(prep.uploadUrl,f,n=>status.textContent='Cargando '+f.name+' · '+n+'%');subido={cargaId:prep.cargaId,driveFileId:meta.id};}
+          await minRpc('MIN_CARGA_CONFIRMAR',{actividadId:event.id,...subido});subido=null;cola.shift();
+        }
+        await cargarDocsMinuta(event,area);
+      }catch(e){status.textContent=e.message+' · '+cola.length+' pendiente(s)';btn.textContent='Reintentar pendientes';btn.disabled=false;}
+      finally{setBusy(false);}
+    };
+  }catch(e){if(area.isConnected)area.textContent='Documentos de la minuta: '+e.message;}
+}
+
+
+gestionShellInit();
+</script>
+</body>
+</html>
