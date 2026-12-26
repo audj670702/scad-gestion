@@ -1,0 +1,1303 @@
+{
+  "app": "GESTION",
+  "source": {
+    "site": "www.scad.mx",
+    "consultedDate": "2026-12-25",
+    "scope": "Metadatos de colección Wix CMS; no incluye registros ni credenciales",
+    "note": "Capacidades de consulta por campo omitidas; los permisos corresponden a la instantánea consultada."
+  },
+  "collections": [
+    {
+      "id": "GES_CargasArchivos",
+      "displayName": "GES Cargas de archivos",
+      "displayField": "eoId",
+      "collectionType": "NATIVE",
+      "revision": "2",
+      "permissions": {
+        "insert": "ADMIN",
+        "update": "ADMIN",
+        "remove": "ADMIN",
+        "read": "ADMIN"
+      },
+      "dataPermissions": {
+        "itemRead": "CMS_EDITOR",
+        "itemInsert": "CMS_EDITOR",
+        "itemUpdate": "CMS_EDITOR",
+        "itemRemove": "CMS_EDITOR"
+      },
+      "fields": [
+        {
+          "key": "eoId",
+          "displayName": "eoId",
+          "type": "TEXT",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "codigoEO",
+          "displayName": "codigoEO",
+          "type": "TEXT",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "proyectoId",
+          "displayName": "proyectoId",
+          "type": "TEXT",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "prqId",
+          "displayName": "prqId",
+          "type": "TEXT",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "usrId",
+          "displayName": "usrId",
+          "type": "TEXT",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "numero",
+          "displayName": "numero",
+          "type": "NUMBER",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "nombreArchivo",
+          "displayName": "nombreArchivo",
+          "type": "TEXT",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "nombreOriginal",
+          "displayName": "nombreOriginal",
+          "type": "TEXT",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "mimeType",
+          "displayName": "mimeType",
+          "type": "TEXT",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "tamano",
+          "displayName": "tamano",
+          "type": "NUMBER",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "carpetaId",
+          "displayName": "carpetaId",
+          "type": "TEXT",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "estado",
+          "displayName": "estado",
+          "type": "TEXT",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "driveFileId",
+          "displayName": "driveFileId",
+          "type": "TEXT",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "archivoId",
+          "displayName": "archivoId",
+          "type": "TEXT",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "fechaCreacion",
+          "displayName": "fechaCreacion",
+          "type": "DATETIME",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "fechaConfirmacion",
+          "displayName": "fechaConfirmacion",
+          "type": "DATETIME",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "_id",
+          "displayName": "ID",
+          "type": "TEXT",
+          "systemField": true,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "_createdDate",
+          "displayName": "Created Date",
+          "type": "DATETIME",
+          "systemField": true,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "_updatedDate",
+          "displayName": "Updated Date",
+          "type": "DATETIME",
+          "systemField": true,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "_owner",
+          "displayName": "Owner",
+          "type": "TEXT",
+          "systemField": true,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "driveRepositorioId",
+          "displayName": "Identidad del repositorio Drive",
+          "type": "TEXT",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        }
+      ]
+    },
+    {
+      "id": "GES_Catalogos",
+      "displayName": "GES Catálogos",
+      "displayField": "eoId",
+      "collectionType": "NATIVE",
+      "revision": "2",
+      "permissions": {
+        "insert": "ADMIN",
+        "update": "ADMIN",
+        "remove": "ADMIN",
+        "read": "ADMIN"
+      },
+      "dataPermissions": {
+        "itemRead": "CMS_EDITOR",
+        "itemInsert": "CMS_EDITOR",
+        "itemUpdate": "CMS_EDITOR",
+        "itemRemove": "CMS_EDITOR"
+      },
+      "fields": [
+        {
+          "key": "eoId",
+          "displayName": "EO Id",
+          "type": "TEXT",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "codigoEO",
+          "displayName": "Código EO",
+          "type": "TEXT",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "catalogo",
+          "displayName": "Catálogo",
+          "type": "TEXT",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "clave",
+          "displayName": "Clave",
+          "type": "TEXT",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "etiqueta",
+          "displayName": "Etiqueta",
+          "type": "TEXT",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "orden",
+          "displayName": "Orden",
+          "type": "NUMBER",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "activo",
+          "displayName": "Activo",
+          "type": "BOOLEAN",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "fechaCreacion",
+          "displayName": "Fecha creación",
+          "type": "DATETIME",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "fechaActualizacion",
+          "displayName": "Fecha actualización",
+          "type": "DATETIME",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "_id",
+          "displayName": "ID",
+          "type": "TEXT",
+          "systemField": true,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "_createdDate",
+          "displayName": "Created Date",
+          "type": "DATETIME",
+          "systemField": true,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "_updatedDate",
+          "displayName": "Updated Date",
+          "type": "DATETIME",
+          "systemField": true,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "_owner",
+          "displayName": "Owner",
+          "type": "TEXT",
+          "systemField": true,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "driveRepositorioId",
+          "displayName": "Identidad del repositorio Drive",
+          "type": "TEXT",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        }
+      ]
+    },
+    {
+      "id": "GES_Instancias",
+      "displayName": "GES Instancias",
+      "displayField": "eoId",
+      "collectionType": "NATIVE",
+      "revision": "3",
+      "permissions": {
+        "insert": "ADMIN",
+        "update": "ADMIN",
+        "remove": "ADMIN",
+        "read": "ADMIN"
+      },
+      "dataPermissions": {
+        "itemRead": "CMS_EDITOR",
+        "itemInsert": "CMS_EDITOR",
+        "itemUpdate": "CMS_EDITOR",
+        "itemRemove": "CMS_EDITOR"
+      },
+      "fields": [
+        {
+          "key": "eoId",
+          "displayName": "EO Id",
+          "type": "TEXT",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "codigoEO",
+          "displayName": "Código EO",
+          "type": "TEXT",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "clave",
+          "displayName": "Clave",
+          "type": "TEXT",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "nombre",
+          "displayName": "Nombre",
+          "type": "TEXT",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "siglas",
+          "displayName": "Siglas",
+          "type": "TEXT",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "enlacesUsrIds",
+          "displayName": "Enlaces (USR Ids)",
+          "type": "ARRAY_STRING",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "activo",
+          "displayName": "Activo",
+          "type": "BOOLEAN",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "fechaCreacion",
+          "displayName": "Fecha creación",
+          "type": "DATETIME",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "fechaActualizacion",
+          "displayName": "Fecha actualización",
+          "type": "DATETIME",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "_id",
+          "displayName": "ID",
+          "type": "TEXT",
+          "systemField": true,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "otorga",
+          "displayName": "otorga",
+          "type": "BOOLEAN",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "_createdDate",
+          "displayName": "Created Date",
+          "type": "DATETIME",
+          "systemField": true,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "integra",
+          "displayName": "integra",
+          "type": "BOOLEAN",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "enlaceFormalNombre",
+          "displayName": "enlaceFormalNombre",
+          "type": "TEXT",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "_updatedDate",
+          "displayName": "Updated Date",
+          "type": "DATETIME",
+          "systemField": true,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "_owner",
+          "displayName": "Owner",
+          "type": "TEXT",
+          "systemField": true,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "enlaceFormalCargo",
+          "displayName": "enlaceFormalCargo",
+          "type": "TEXT",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "enlaceFormalTelefono",
+          "displayName": "enlaceFormalTelefono",
+          "type": "TEXT",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "enlaceFormalEmail",
+          "displayName": "enlaceFormalEmail",
+          "type": "TEXT",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "categoria",
+          "displayName": "categoria",
+          "type": "NUMBER",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        }
+      ]
+    },
+    {
+      "id": "GES_Plantillas",
+      "displayName": "GES Plantillas",
+      "displayField": "eoId",
+      "collectionType": "NATIVE",
+      "revision": "1",
+      "permissions": {
+        "insert": "ADMIN",
+        "update": "ADMIN",
+        "remove": "ADMIN",
+        "read": "ADMIN"
+      },
+      "dataPermissions": {
+        "itemRead": "CMS_EDITOR",
+        "itemInsert": "CMS_EDITOR",
+        "itemUpdate": "CMS_EDITOR",
+        "itemRemove": "CMS_EDITOR"
+      },
+      "fields": [
+        {
+          "key": "eoId",
+          "displayName": "EO Id",
+          "type": "TEXT",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "codigoEO",
+          "displayName": "Código EO",
+          "type": "TEXT",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "tipoProyectoClave",
+          "displayName": "Tipo de proyecto",
+          "type": "TEXT",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "nombre",
+          "displayName": "Nombre",
+          "type": "TEXT",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "elementos",
+          "displayName": "Elementos",
+          "type": "ARRAY",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "activo",
+          "displayName": "Activo",
+          "type": "BOOLEAN",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "fechaCreacion",
+          "displayName": "Fecha creación",
+          "type": "DATETIME",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "fechaActualizacion",
+          "displayName": "Fecha actualización",
+          "type": "DATETIME",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "_id",
+          "displayName": "ID",
+          "type": "TEXT",
+          "systemField": true,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "_createdDate",
+          "displayName": "Created Date",
+          "type": "DATETIME",
+          "systemField": true,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "_updatedDate",
+          "displayName": "Updated Date",
+          "type": "DATETIME",
+          "systemField": true,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "_owner",
+          "displayName": "Owner",
+          "type": "TEXT",
+          "systemField": true,
+          "encrypted": false,
+          "plugins": []
+        }
+      ]
+    },
+    {
+      "id": "GES_ProyectoRequerimientos",
+      "displayName": "GES Proyecto Requerimientos",
+      "displayField": "eoId",
+      "collectionType": "NATIVE",
+      "revision": "7",
+      "permissions": {
+        "insert": "ADMIN",
+        "update": "ADMIN",
+        "remove": "ADMIN",
+        "read": "ADMIN"
+      },
+      "dataPermissions": {
+        "itemRead": "CMS_EDITOR",
+        "itemInsert": "CMS_EDITOR",
+        "itemUpdate": "CMS_EDITOR",
+        "itemRemove": "CMS_EDITOR"
+      },
+      "fields": [
+        {
+          "key": "especificaciones",
+          "displayName": "Especificaciones",
+          "type": "TEXT",
+          "systemField": false,
+          "encrypted": false,
+          "description": "Especificaciones particulares del requerimiento en este proyecto.",
+          "plugins": []
+        },
+        {
+          "key": "eoId",
+          "displayName": "EO Id",
+          "type": "TEXT",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "codigoEO",
+          "displayName": "Código EO",
+          "type": "TEXT",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "proyectoId",
+          "displayName": "Proyecto Id",
+          "type": "TEXT",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "requerimientoId",
+          "displayName": "Requerimiento Id",
+          "type": "TEXT",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "etiqueta",
+          "displayName": "Etiqueta",
+          "type": "TEXT",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "descripcion",
+          "displayName": "Descripción",
+          "type": "TEXT",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "extraordinario",
+          "displayName": "Extraordinario",
+          "type": "BOOLEAN",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "tipoDocumentoClave",
+          "displayName": "Tipo documento",
+          "type": "TEXT",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "instanciaId",
+          "displayName": "Instancia Id",
+          "type": "TEXT",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "orden",
+          "displayName": "Orden",
+          "type": "NUMBER",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "fechaCompromiso",
+          "displayName": "Fecha compromiso",
+          "type": "DATE",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "estado",
+          "displayName": "Estado",
+          "type": "TEXT",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "archivoVigenteId",
+          "displayName": "Archivo vigente Id",
+          "type": "TEXT",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "fechaSolicitud",
+          "displayName": "Fecha solicitud",
+          "type": "DATETIME",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "fechaEntrega",
+          "displayName": "Fecha entrega",
+          "type": "DATETIME",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "fechaValidacion",
+          "displayName": "Fecha validación",
+          "type": "DATETIME",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "validadoPorUsrId",
+          "displayName": "Validado por USR Id",
+          "type": "TEXT",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "justificacionNoAplica",
+          "displayName": "Justificación no aplica",
+          "type": "TEXT",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "observaciones",
+          "displayName": "Observaciones (conteo)",
+          "type": "NUMBER",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "ultimaActualizacion",
+          "displayName": "Última actualización",
+          "type": "DATETIME",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "ultimaActualizacionPorNombre",
+          "displayName": "Actualizado por",
+          "type": "TEXT",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "ultimaActualizacionPorTipo",
+          "displayName": "Actualizado por tipo",
+          "type": "TEXT",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "activo",
+          "displayName": "Activo",
+          "type": "BOOLEAN",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "driveFolderId",
+          "displayName": "driveFolderId",
+          "type": "TEXT",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "_id",
+          "displayName": "ID",
+          "type": "TEXT",
+          "systemField": true,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "_createdDate",
+          "displayName": "Created Date",
+          "type": "DATETIME",
+          "systemField": true,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "_updatedDate",
+          "displayName": "Updated Date",
+          "type": "DATETIME",
+          "systemField": true,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "_owner",
+          "displayName": "Owner",
+          "type": "TEXT",
+          "systemField": true,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "categoria",
+          "displayName": "categoria",
+          "type": "NUMBER",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "instanciasVinculadasIds",
+          "displayName": "Instancias vinculadas",
+          "type": "ARRAY_STRING",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "restringirConsultaReq",
+          "displayName": "Restringir consulta REQ",
+          "type": "BOOLEAN",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "driveRepositorioId",
+          "displayName": "Identidad del repositorio Drive",
+          "type": "TEXT",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        }
+      ]
+    },
+    {
+      "id": "GES_Proyectos",
+      "displayName": "GES Proyectos",
+      "displayField": "eoId",
+      "collectionType": "NATIVE",
+      "revision": "8",
+      "permissions": {
+        "insert": "ADMIN",
+        "update": "ADMIN",
+        "remove": "ADMIN",
+        "read": "ADMIN"
+      },
+      "dataPermissions": {
+        "itemRead": "CMS_EDITOR",
+        "itemInsert": "CMS_EDITOR",
+        "itemUpdate": "CMS_EDITOR",
+        "itemRemove": "CMS_EDITOR"
+      },
+      "fields": [
+        {
+          "key": "driveFolderSeleccionada",
+          "displayName": "Carpeta elegida por administrador",
+          "type": "BOOLEAN",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "driveFolderNombre",
+          "displayName": "Nombre de carpeta Drive",
+          "type": "TEXT",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "eoId",
+          "displayName": "EO Id",
+          "type": "TEXT",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "codigoEO",
+          "displayName": "Código EO",
+          "type": "TEXT",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "folio",
+          "displayName": "Folio",
+          "type": "TEXT",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "nombre",
+          "displayName": "Nombre",
+          "type": "TEXT",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "descripcion",
+          "displayName": "Descripción",
+          "type": "TEXT",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "tipoProyectoClave",
+          "displayName": "Tipo de proyecto",
+          "type": "TEXT",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "responsableUsrId",
+          "displayName": "Responsable USR Id",
+          "type": "TEXT",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "responsableNombre",
+          "displayName": "Responsable",
+          "type": "TEXT",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "instanciaOtorganteId",
+          "displayName": "Instancia que otorga",
+          "type": "TEXT",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "instanciasIds",
+          "displayName": "Instancias participantes",
+          "type": "ARRAY_STRING",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "fase",
+          "displayName": "Fase",
+          "type": "TEXT",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "estatus",
+          "displayName": "Estatus",
+          "type": "TEXT",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "modoConclusion",
+          "displayName": "Modo de conclusión",
+          "type": "TEXT",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "driveFolderId",
+          "displayName": "Carpeta Drive Id",
+          "type": "TEXT",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "fechaAlta",
+          "displayName": "Fecha alta",
+          "type": "DATETIME",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "fechaActualizacion",
+          "displayName": "Fecha actualización",
+          "type": "DATETIME",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "activo",
+          "displayName": "Activo",
+          "type": "BOOLEAN",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "_id",
+          "displayName": "ID",
+          "type": "TEXT",
+          "systemField": true,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "valor",
+          "displayName": "valor",
+          "type": "NUMBER",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "otorgantes",
+          "displayName": "otorgantes",
+          "type": "ARRAY",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "_createdDate",
+          "displayName": "Created Date",
+          "type": "DATETIME",
+          "systemField": true,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "_updatedDate",
+          "displayName": "Updated Date",
+          "type": "DATETIME",
+          "systemField": true,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "_owner",
+          "displayName": "Owner",
+          "type": "TEXT",
+          "systemField": true,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "consultaProyectoDefinida",
+          "displayName": "Consulta de proyecto definida",
+          "type": "BOOLEAN",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "instanciasConsultaIds",
+          "displayName": "Instancias de consulta",
+          "type": "ARRAY_STRING",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "driveRepositorioId",
+          "displayName": "Identidad del repositorio Drive",
+          "type": "TEXT",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        }
+      ]
+    },
+    {
+      "id": "GES_Requerimientos",
+      "displayName": "GES Requerimientos",
+      "displayField": "eoId",
+      "collectionType": "NATIVE",
+      "revision": "2",
+      "permissions": {
+        "insert": "ADMIN",
+        "update": "ADMIN",
+        "remove": "ADMIN",
+        "read": "ADMIN"
+      },
+      "dataPermissions": {
+        "itemRead": "CMS_EDITOR",
+        "itemInsert": "CMS_EDITOR",
+        "itemUpdate": "CMS_EDITOR",
+        "itemRemove": "CMS_EDITOR"
+      },
+      "fields": [
+        {
+          "key": "eoId",
+          "displayName": "EO Id",
+          "type": "TEXT",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "codigoEO",
+          "displayName": "Código EO",
+          "type": "TEXT",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "clave",
+          "displayName": "Clave",
+          "type": "TEXT",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "etiqueta",
+          "displayName": "Etiqueta",
+          "type": "TEXT",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "descripcion",
+          "displayName": "Descripción",
+          "type": "TEXT",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "tipoDocumentoClave",
+          "displayName": "Tipo documento",
+          "type": "TEXT",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "plazoDiasSugerido",
+          "displayName": "Plazo sugerido (días)",
+          "type": "NUMBER",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "activo",
+          "displayName": "Activo",
+          "type": "BOOLEAN",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "fechaCreacion",
+          "displayName": "Fecha creación",
+          "type": "DATETIME",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "fechaActualizacion",
+          "displayName": "Fecha actualización",
+          "type": "DATETIME",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "_id",
+          "displayName": "ID",
+          "type": "TEXT",
+          "systemField": true,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "_createdDate",
+          "displayName": "Created Date",
+          "type": "DATETIME",
+          "systemField": true,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "_updatedDate",
+          "displayName": "Updated Date",
+          "type": "DATETIME",
+          "systemField": true,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "_owner",
+          "displayName": "Owner",
+          "type": "TEXT",
+          "systemField": true,
+          "encrypted": false,
+          "plugins": []
+        },
+        {
+          "key": "categoria",
+          "displayName": "categoria",
+          "type": "NUMBER",
+          "systemField": false,
+          "encrypted": false,
+          "plugins": []
+        }
+      ]
+    }
+  ]
+}
